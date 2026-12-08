@@ -87,7 +87,7 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
 /* services strip */
 .svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;margin-top:34px}
 .svc article{padding:24px;border-radius:16px;background:var(--soft);border:1px solid var(--line)}
-.svc svg{width:44px;height:44px;margin-bottom:14px}
+.svc article{overflow:hidden}.svc-ph{display:block;width:calc(100% + 48px);max-width:none;height:auto;margin:-24px -24px 18px;aspect-ratio:4/3;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}.svc article:hover .svc-ph{transform:scale(1.05)}
 .svc p{color:var(--mute);margin-top:8px;font-size:15px}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
 @media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
@@ -246,15 +246,21 @@ dialog::backdrop{background:rgba(6,20,13,.6)}
 .cap p{color:#b9d1c0;margin-top:14px;font-size:17px;max-width:44ch}
 .st-bar{position:absolute;left:0;bottom:0;width:min(320px,100%);height:4px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden}
 .st-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--lg),var(--og))}
-.st-stage svg{width:100%;height:auto;max-height:86svh;display:block;margin:0 auto}
-.hl{font:600 17px Inter,sans-serif;fill:#cfe9b8}
-.herb{transform-box:fill-box}
-#packs .pk,.stamp{opacity:0}
-@media(max-width:860px){.st-pin{grid-template-columns:minmax(0,1fr);align-content:center}.st-caps{min-height:230px;order:2}.st-stage svg{max-height:52svh}.cap h2{font-size:28px}.cap p{font-size:15px}}
+.pstage{position:relative;width:min(100%,82svh);aspect-ratio:1;margin:0 auto;border-radius:28px;overflow:hidden;background:#0b2a1c;box-shadow:0 40px 80px -30px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08)}
+.scn{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .9s ease}
+.scn.on{opacity:1}
+.scn img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.08);transition:transform 6s ease-out}
+.scn.on img{transform:scale(1)}
+.pglow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 80% at 50% 110%,rgba(7,28,18,.55),transparent 55%)}
+.pbadge{position:absolute;display:grid;place-items:center;text-align:center;width:112px;height:112px;border-radius:50%;background:rgba(11,42,28,.88);border:3px solid var(--og);color:#ffd2a1;font-size:13px;font-weight:700;line-height:1.15;opacity:0;transform:scale(2) rotate(-30deg);transition:opacity .5s,transform .6s cubic-bezier(.3,1.6,.5,1);backdrop-filter:blur(4px)}
+.pbadge b{display:block;color:#fff;font-size:19px;font-weight:800}
+.pbadge.b1{right:5%;top:6%}.pbadge.b2{left:5%;top:6%;border-color:var(--lg);color:#cfe9b8}
+.pbadge.on{opacity:1;transform:scale(1) rotate(-8deg)}
+.pnote{position:absolute;right:14px;bottom:10px;margin:0;font-size:11px;color:rgba(255,255,255,.55)}
+@media(max-width:860px){.st-pin{grid-template-columns:minmax(0,1fr);align-content:center}.st-caps{min-height:230px;order:2}.pstage{width:min(100%,50svh)}.pbadge{width:84px;height:84px;font-size:11px}.pbadge b{font-size:15px}.cap h2{font-size:28px}.cap p{font-size:15px}}
 .story.static .cap{position:static;opacity:1;transform:none;margin-bottom:22px}
 .story.static .st-caps{min-height:0}.story.static .st-bar{display:none}
-.story.static #packs .pk,.story.static .stamp,.story.static #bottle,.story.static #label{opacity:1}
-.story.static .herb{opacity:.25}
+.story.static .scn{opacity:0}.story.static .scn[data-i="3"]{opacity:1}.story.static .pbadge{opacity:1;transform:rotate(-8deg)}
 /* about */
 .about2{background:var(--bg)}
 .ab-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
@@ -283,6 +289,7 @@ dialog::backdrop{background:rgba(6,20,13,.6)}
 .pr-cta .btn.or{background:#0b2a1c;color:#fff;align-self:flex-start}
 .process.static .pr-track{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px}
 .process.static .pr-card{scroll-snap-align:start}
+.pr-photo{position:relative;margin:0;padding:0!important;overflow:hidden;width:min(78vw,520px)}.pr-photo img{width:100%;height:100%;object-fit:cover;display:block}.pr-photo figcaption{position:absolute;right:12px;bottom:8px;font-size:11px;color:rgba(255,255,255,.7)}
 /* featured */
 .feat{background:var(--soft);padding-block:clamp(44px,6vw,88px);overflow:hidden}
 .ft-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
@@ -379,86 +386,17 @@ dialog::backdrop{background:rgba(6,20,13,.6)}
       <div class="st-bar"><i id="st-prog"></i></div>
     </div>
     <div class="st-stage">
-      <svg id="stage" viewBox="0 0 800 800" aria-hidden="true">
-        <defs>
-          <radialGradient id="sg" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#1d5a35"/><stop offset="1" stop-color="#0b2a1c" stop-opacity="0"/></radialGradient>
-          <linearGradient id="stone" x1="0" x2="1"><stop offset="0" stop-color="#8d8a80"/><stop offset=".5" stop-color="#c9c4b6"/><stop offset="1" stop-color="#76736a"/></linearGradient>
-          <linearGradient id="amber" x1="0" x2="1"><stop offset="0" stop-color="#7a3304"/><stop offset=".45" stop-color="#c8640f"/><stop offset="1" stop-color="#6b2c03"/></linearGradient>
-          <linearGradient id="syr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0a020"/><stop offset="1" stop-color="#8a3c06"/></linearGradient>
-          <clipPath id="bclip"><path d="M372 300h56v26c38 12 44 34 44 54v250c0 8-6 14-14 14H342c-8 0-14-6-14-14V380c0-20 6-42 44-54Z"/></clipPath>
-          <path id="lf2" d="M0 0C-12-16-10-40 0-56 10-40 12-16 0 0Z"/>
-        </defs>
-        <circle cx="400" cy="400" r="380" fill="url(#sg)"/>
-        <!-- herbs -->
-        <g class="herb" id="h-tulsi" transform="translate(150 190)">
-          <path d="M0 90C2 50 -2 20 0-30" stroke="#3d7a2a" stroke-width="5" fill="none" stroke-linecap="round"/>
-          <use href="#lf2" fill="#5aa832" transform="translate(0 -26) rotate(-38) scale(1.1)"/><use href="#lf2" fill="#6cb52d" transform="translate(0 -26) rotate(38) scale(1.1)"/>
-          <use href="#lf2" fill="#4c9a2a" transform="translate(0 16) rotate(-62) scale(1.2)"/><use href="#lf2" fill="#5aa832" transform="translate(0 16) rotate(62) scale(1.2)"/>
-          <use href="#lf2" fill="#6cb52d" transform="translate(0 -30) scale(.9)"/>
-          <text y="130" text-anchor="middle" class="hl">Tulsi</text>
-        </g>
-        <g class="herb" id="h-amla" transform="translate(630 170)">
-          <circle r="40" fill="#b5d65a"/><circle r="40" fill="none" stroke="#8fb33c" stroke-width="2"/>
-          <path d="M0-40C-14-14-14 14 0 40M0-40C14-14 14 14 0 40M-38-12C-10-4 10-4 38-12" stroke="#93b844" stroke-width="2" fill="none"/>
-          <circle cx="-13" cy="-14" r="8" fill="#fff" opacity=".35"/>
-          <circle cx="60" cy="28" r="28" fill="#a6cc4b"/><circle cx="52" cy="20" r="6" fill="#fff" opacity=".35"/>
-          <text y="100" x="20" text-anchor="middle" class="hl">Amla</text>
-        </g>
-        <g class="herb" id="h-ashwa" transform="translate(130 470)">
-          <path d="M0-50C6-10-4 20 4 60M4 10C-20 30-40 34-56 52M2 24C24 40 34 60 40 80M0-10C-24 0-34-8-48-22" stroke="#9a6a3a" stroke-width="9" fill="none" stroke-linecap="round"/>
-          <path d="M0-50C6-10-4 20 4 60" stroke="#c49563" stroke-width="3" fill="none" stroke-linecap="round"/>
-          <text y="120" text-anchor="middle" class="hl">Ashwagandha</text>
-        </g>
-        <g class="herb" id="h-giloy" transform="translate(670 430)">
-          <path d="M0 40C-50 10-50-40-18-44-6-46 0-36 0-30 0-36 6-46 18-44 50-40 50 10 0 40Z" fill="#3f9a2d"/>
-          <path d="M0 36V-26M0 0L-22-18M0 10L20-10" stroke="#2a6e1d" stroke-width="2.5" fill="none"/>
-          <path d="M0-30C10-60 40-66 60-60" stroke="#6b8f2a" stroke-width="4" fill="none" stroke-linecap="round"/>
-          <text y="90" text-anchor="middle" class="hl">Giloy</text>
-        </g>
-        <g class="herb" id="h-haldi" transform="translate(400 120)">
-          <path d="M-50 0C-50-18-30-22-20-14-12-30 8-30 14-16 26-26 46-20 46-4 58 0 58 20 44 24 30 30-30 30-44 22-56 18-58 6-50 0Z" fill="#e69a1f"/>
-          <path d="M-30 4C-10 10 20 10 36 4" stroke="#c47a10" stroke-width="2" fill="none"/>
-          <text y="70" text-anchor="middle" class="hl">Haldi</text>
-        </g>
-        <!-- mortar -->
-        <g id="mortar">
-          <ellipse cx="400" cy="728" rx="170" ry="16" fill="#000" opacity=".3"/>
-          <path d="M250 560h300c0 96-64 160-150 160S250 656 250 560Z" fill="url(#stone)"/>
-          <ellipse cx="400" cy="560" rx="150" ry="22" fill="#5d5a52"/>
-          <ellipse cx="400" cy="560" rx="150" ry="22" fill="none" stroke="#e5e0d3" stroke-width="3"/>
-          <ellipse cx="400" cy="566" rx="118" ry="12" fill="#7a9a3a" id="paste" opacity="0"/>
-          <g id="pestle"><rect x="440" y="420" width="34" height="170" rx="17" fill="url(#stone)" transform="rotate(28 457 505)"/></g>
-        </g>
-        <!-- dust -->
-        <g id="dust" fill="#b9d86a"></g>
-        <!-- bottle -->
-        <g id="bottle" opacity="0">
-          <ellipse cx="400" cy="656" rx="90" ry="12" fill="#000" opacity=".3"/>
-          <path d="M372 300h56v26c38 12 44 34 44 54v250c0 8-6 14-14 14H342c-8 0-14-6-14-14V380c0-20 6-42 44-54Z" fill="url(#amber)" opacity=".55"/>
-          <g clip-path="url(#bclip)"><rect id="liq" x="320" y="650" width="160" height="360" fill="url(#syr)"/><path id="wave" d="M320 650q20-10 40 0t40 0t40 0t40 0v10H320Z" fill="#f2b43a"/></g>
-          <path d="M372 300h56v26c38 12 44 34 44 54v250c0 8-6 14-14 14H342c-8 0-14-6-14-14V380c0-20 6-42 44-54Z" fill="none" stroke="#ffd29a" stroke-opacity=".4" stroke-width="2"/>
-          <rect x="340" y="360" width="10" height="250" rx="5" fill="#fff" opacity=".18"/>
-          <g id="cap"><rect x="366" y="262" width="68" height="44" rx="6" fill="#f39221"/><rect x="366" y="262" width="16" height="44" fill="#fff" opacity=".25"/></g>
-          <g id="label" opacity="0">
-            <rect x="336" y="440" width="128" height="140" rx="6" fill="#fffaf2"/>
-            <rect x="336" y="440" width="128" height="32" fill="#0b2a1c"/>
-            <text x="400" y="462" text-anchor="middle" font-size="15" font-weight="800" fill="#6cb52d" font-family="Plus Jakarta Sans,sans-serif">YOUR BRAND</text>
-            <rect x="352" y="490" width="80" height="9" rx="4" fill="#f39221"/>
-            <rect x="352" y="508" width="96" height="6" rx="3" fill="#a9b5ad"/><rect x="352" y="520" width="70" height="6" rx="3" fill="#a9b5ad"/>
-            <circle cx="444" cy="558" r="10" fill="#6cb52d"/>
-          </g>
-        </g>
-        <!-- packs -->
-        <g id="packs">
-          <g class="pk" transform="translate(140 520)"><rect x="-44" y="-10" width="88" height="20" rx="5" fill="#0b2a1c"/><rect x="-40" y="8" width="80" height="112" rx="12" fill="#f4f6f4"/><rect x="-40" y="34" width="80" height="54" fill="#6cb52d"/><rect x="-26" y="48" width="44" height="8" rx="3" fill="#fff"/><text y="150" text-anchor="middle" class="hl">Capsules</text></g>
-          <g class="pk" transform="translate(640 520)"><rect x="-64" y="-12" width="128" height="24" rx="6" fill="#0b2a1c"/><rect x="-60" y="10" width="120" height="120" rx="12" fill="#fafbfa"/><rect x="-60" y="38" width="120" height="62" fill="#f39221"/><rect x="-42" y="52" width="60" height="10" rx="4" fill="#fff"/><rect x="-42" y="70" width="80" height="6" rx="3" fill="#fff" opacity=".8"/><text y="160" text-anchor="middle" class="hl">Protein powder</text></g>
-          <g class="pk" transform="translate(90 300)"><rect x="-12" y="-36" width="24" height="20" rx="3" fill="#0b2a1c"/><path d="M-16-18h32v8c10 4 14 10 14 18v74c0 4-2 6-6 6h-48c-4 0-6-2-6-6V8c0-8 4-14 14-18Z" fill="#d9a441"/><rect x="-22" y="20" width="44" height="40" rx="3" fill="#fff"/><rect x="-22" y="20" width="44" height="10" fill="#3f9a2d"/><text y="112" text-anchor="middle" class="hl">Herbal oil</text></g>
-          <g class="pk" transform="translate(700 300) rotate(-8)"><path d="M-70-22h120l-8 48H-62Z" fill="#fafbfa"/><rect x="50" y="-12" width="22" height="28" rx="4" fill="#0b2a1c"/><rect x="-56" y="-10" width="60" height="9" rx="3" fill="#3f9a2d"/><rect x="-56" y="4" width="40" height="6" rx="3" fill="#f39221"/><text y="70" text-anchor="middle" class="hl">Toothpaste</text></g>
-        </g>
-        <!-- stamps -->
-        <g class="stamp" id="stamp1" transform="translate(560 220)"><circle r="62" fill="#0b2a1c" stroke="#f39221" stroke-width="4"/><circle r="52" fill="none" stroke="#f39221" stroke-dasharray="3 5"/><text y="-6" text-anchor="middle" font-size="18" font-weight="800" fill="#fff" font-family="Plus Jakarta Sans,sans-serif">ISO</text><text y="16" text-anchor="middle" font-size="14" font-weight="700" fill="#ffb067">9001:2015</text></g>
-        <g class="stamp" id="stamp2" transform="translate(240 200)"><circle r="62" fill="#0b2a1c" stroke="#6cb52d" stroke-width="4"/><circle r="52" fill="none" stroke="#6cb52d" stroke-dasharray="3 5"/><text y="-6" text-anchor="middle" font-size="18" font-weight="800" fill="#fff" font-family="Plus Jakarta Sans,sans-serif">WHO-GMP</text><text y="16" text-anchor="middle" font-size="13" font-weight="700" fill="#cfe9b8">compliance</text></g>
-      </svg>
+      <div class="pstage" id="stage">
+        <figure class="scn on" data-i="0"><img src="images/art/s1-herbs.webp" alt="Fresh Ayurvedic herbs: tulsi, ashwagandha roots, amla, giloy and turmeric" width="1200" height="1200"></figure>
+        <figure class="scn" data-i="1"><img src="images/art/s2-grind.webp" alt="Herbs ground to powder in a stone mortar" width="1200" height="1200" loading="lazy"></figure>
+        <figure class="scn" data-i="2"><img src="images/art/s3-fill.webp" alt="Amber syrup bottles being filled on a production line" width="1200" height="1200" loading="lazy"></figure>
+        <figure class="scn" data-i="3"><img src="images/art/s4-bottle.webp" alt="Amber multivitamin syrup bottle with a Your Brand label" width="1200" height="1200" loading="lazy"></figure>
+        <figure class="scn" data-i="4"><img src="images/art/s5-range.webp" alt="Range of white-label packs: syrup, capsules, protein powder, oil and toothpaste" width="1200" height="1200" loading="lazy"></figure>
+        <div class="pglow" aria-hidden="true"></div>
+        <span class="pbadge b1" aria-hidden="true"><b>ISO</b>9001:2015</span>
+        <span class="pbadge b2" aria-hidden="true"><b>WHO-GMP</b>compliance</span>
+        <p class="pnote">Illustrative images</p>
+      </div>
     </div>
   </div>
 </section>
@@ -479,10 +417,10 @@ dialog::backdrop{background:rgba(6,20,13,.6)}
       </div>
     </div>
     <div class="svc">
-      <article class="rv tilt"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#e8f4ea"/><path d="M22 34c-8-4-10-12-6-20 7 1 11 7 10 15" fill="none" stroke="#2f7a3a" stroke-width="2.4" stroke-linecap="round"/></svg><h3>Ayurvedic formulations</h3><p>Herbal syrups, oils and capsules from ingredients such as Giloy, Ashwagandha, Brahmi, Shatavari and Kalmegh.</p></article>
-      <article class="rv tilt"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#fff1e4"/><rect x="12" y="17" width="20" height="10" rx="5" fill="#f5821f"/><rect x="22" y="17" width="10" height="10" rx="5" fill="#fff" stroke="#f5821f" stroke-width="1.5"/></svg><h3>Nutraceuticals</h3><p>Multivitamin syrups, protein powders, pediatric drops, probiotics and energy drinks.</p></article>
-      <article class="rv tilt"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#e8f4ea"/><path d="M14 30c4-10 12-14 16-16M16 16c6 0 12 6 12 12" fill="none" stroke="#0f3d2a" stroke-width="2.4" stroke-linecap="round"/></svg><h3>Therapeutic care</h3><p>Targeted products such as Xportho oil for joint and muscle comfort and Xpercid for digestive wellness.</p></article>
-      <article class="rv tilt"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#fff1e4"/><path d="M15 23l5 5 10-11" fill="none" stroke="#b85500" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Personal care</h3><p>Herbal toothpaste, face wash, serum, hair oil, rose glycerine, handwash and medicated soap.</p></article>
+      <article class="rv tilt"><img class="svc-ph" src="images/art/c-ayur.webp" alt="Ayurvedic herbal syrup and capsules with fresh herbs" width="1200" height="896" loading="lazy"><h3>Ayurvedic formulations</h3><p>Herbal syrups, oils and capsules from ingredients such as Giloy, Ashwagandha, Brahmi, Shatavari and Kalmegh.</p></article>
+      <article class="rv tilt"><img class="svc-ph" src="images/art/c-nutra.webp" alt="Protein powder and supplement capsules" width="1200" height="896" loading="lazy"><h3>Nutraceuticals</h3><p>Multivitamin syrups, protein powders, pediatric drops, probiotics and energy drinks.</p></article>
+      <article class="rv tilt"><img class="svc-ph" src="images/art/s2-grind.webp" alt="Herbs ground in a stone mortar" width="1200" height="896" loading="lazy"><h3>Therapeutic care</h3><p>Targeted products such as Xportho oil for joint and muscle comfort and Xpercid for digestive wellness.</p></article>
+      <article class="rv tilt"><img class="svc-ph" src="images/art/c-derma.webp" alt="Cream, face wash, serum and toothpaste with aloe vera" width="1200" height="896" loading="lazy"><h3>Personal care</h3><p>Herbal toothpaste, face wash, serum, hair oil, rose glycerine, handwash and medicated soap.</p></article>
     </div>
   </div>
 </section>
@@ -494,6 +432,7 @@ dialog::backdrop{background:rgba(6,20,13,.6)}
       <p>Launch your own Ayurvedic or nutraceutical brand without building a plant. Here is how we work with you.</p>
     </div>
     <div class="pr-track" id="prtrack">
+      <figure class="pr-card pr-photo"><img src="images/art/c-plant.webp" alt="Production floor of a pharmaceutical manufacturing plant (illustrative)" width="1200" height="896" loading="lazy"><figcaption>Illustrative image</figcaption></figure>
       <article class="pr-card"><span class="pr-n">1</span><h3>Tell us your product</h3><p>Share the category, composition or a product from our range you want under your brand.</p><svg viewBox="0 0 120 80" aria-hidden="true"><rect x="10" y="10" width="70" height="50" rx="8" fill="#6cb52d"/><path d="M24 60l-6 14 18-14" fill="#6cb52d"/><rect x="22" y="24" width="40" height="6" rx="3" fill="#fff"/><rect x="22" y="36" width="28" height="6" rx="3" fill="#fff" opacity=".7"/><circle cx="96" cy="40" r="16" fill="#f39221"/></svg></article>
       <article class="pr-card"><span class="pr-n">2</span><h3>Formulation and samples</h3><p>We confirm the formula, pack size and packaging, and share samples for approval.</p><svg viewBox="0 0 120 80" aria-hidden="true"><path d="M44 10h20v22l20 34c3 6-1 10-6 10H30c-5 0-9-4-6-10l20-34Z" fill="#fff" opacity=".15" stroke="#cfe9b8" stroke-width="3"/><path d="M32 54h44l6 12c2 4-1 6-4 6H30c-3 0-6-2-4-6Z" fill="#6cb52d"/><circle cx="50" cy="44" r="4" fill="#cfe9b8"/><circle cx="60" cy="36" r="3" fill="#cfe9b8"/></svg></article>
       <article class="pr-card"><span class="pr-n">3</span><h3>Your label and pack</h3><p>Your brand artwork goes on the pack, with the regulatory details the product needs.</p><svg viewBox="0 0 120 80" aria-hidden="true"><rect x="40" y="6" width="40" height="70" rx="8" fill="#c8640f"/><rect x="40" y="26" width="40" height="34" fill="#fffaf2"/><rect x="46" y="32" width="28" height="6" rx="3" fill="#0b2a1c"/><rect x="46" y="44" width="20" height="5" rx="2" fill="#f39221"/></svg></article>
@@ -884,36 +823,18 @@ if(ft){
 // scroll-driven story and process (GSAP)
 const story=document.getElementById("story"),proc=document.getElementById("manufacturing");
 const caps=[...document.querySelectorAll(".cap")],prog=document.getElementById("st-prog");
-const dust=document.getElementById("dust");
-if(dust){let h="";for(let i=0;i<36;i++)h+=`<circle cx="400" cy="560" r="${3+Math.random()*5}" opacity="0"/>`;dust.innerHTML=h}
 function setStatic(){story?.classList.add("static");proc?.classList.add("static")}
 function startGsap(){
   const G=window.gsap,ST=window.ScrollTrigger;
   if(!G||!ST||RM){setStatic();return}
   G.registerPlugin(ST);
-  const herbs=[["#h-tulsi",150,190],["#h-amla",630,170],["#h-ashwa",130,470],["#h-giloy",670,430],["#h-haldi",400,120]];
-  // idle float on herbs before scroll
-  herbs.forEach(([s],i)=>G.to(s+" > *",{y:"+=8",duration:2+i*.3,yoyo:true,repeat:-1,ease:"sine.inOut"}));
-  const tl=G.timeline({defaults:{ease:"power2.inOut"},scrollTrigger:{trigger:story,pin:".st-pin",start:"top top",end:"+=3600",scrub:1,
-    onUpdate:s=>{const p=s.progress;prog.style.width=(p*100)+"%";const k=p<.18?0:p<.42?1:p<.62?2:p<.78?3:4;caps.forEach((c,i)=>c.classList.toggle("on",i===k))}}});
-  tl.to({},{duration:1});
-  herbs.forEach(([s,x,y],i)=>tl.to(s,{x:400-x,y:560-y,scale:.25,opacity:0,rotation:i%2?160:-160,transformOrigin:"50% 50%",duration:1.6},1+i*.18));
-  tl.to("#pestle",{rotation:-40,transformOrigin:"457px 590px",duration:.35,repeat:5,yoyo:true,ease:"sine.inOut"},2.2);
-  tl.to("#paste",{opacity:1,duration:.6},2.6);
-  const ds=[...dust.children];
-  tl.to(ds,{opacity:1,attr:{cx:()=>400+(Math.random()-.5)*360,cy:()=>300+Math.random()*240},duration:1,stagger:.01,ease:"power2.out"},3.6);
-  tl.to("#bottle",{opacity:1,duration:.8},4.4);
-  tl.to(ds,{attr:{cx:400,cy:310},opacity:0,duration:1,stagger:.01,ease:"power2.in"},4.8);
-  tl.to("#mortar",{y:220,opacity:0,duration:1},4.8);
-  tl.to("#liq",{attr:{y:330},duration:2,ease:"none"},5.2);
-  tl.to("#wave",{y:-320,duration:2,ease:"none"},5.2);
-  tl.from("#cap",{y:-80,opacity:0,duration:.6,ease:"back.out(2)"},7.1);
-  tl.fromTo("#label",{x:-260,opacity:0},{x:0,opacity:1,duration:1,ease:"power3.out"},7.4);
-  tl.to("#bottle",{scale:.82,transformOrigin:"400px 650px",duration:1},8.6);
-  tl.to("#packs .pk",{opacity:1,duration:.6,stagger:.18,ease:"back.out(2)"},8.8);
-  tl.from("#packs .pk",{y:80,duration:.8,stagger:.18,ease:"back.out(1.6)"},8.8);
-  tl.fromTo(".stamp",{scale:2.4,rotation:-30,opacity:0,transformOrigin:"50% 50%"},{scale:1,rotation:-8,opacity:1,duration:.7,stagger:.25,ease:"back.out(2)"},9.6);
-  tl.to({},{duration:.8});
+  const scns=[...document.querySelectorAll(".scn")],badges=[...document.querySelectorAll(".pbadge")];
+  let cur=-1;
+  const setScene=k=>{if(k===cur)return;cur=k;caps.forEach((c,i)=>c.classList.toggle("on",i===k));scns.forEach((c,i)=>c.classList.toggle("on",i===k));badges.forEach(b=>b.classList.toggle("on",k===4))};
+  G.timeline({scrollTrigger:{trigger:story,pin:".st-pin",start:"top top",end:"+=3200",scrub:1,
+    onUpdate:s=>{const p=s.progress;prog.style.width=(p*100)+"%";setScene(Math.min(4,Math.floor(p*5)))}}})
+   .fromTo("#stage",{rotate:-2,scale:.94},{rotate:2,scale:1,ease:"none",duration:1});
+  setScene(0);
   // horizontal process
   const mm=G.matchMedia();
   mm.add("(min-width: 861px)",()=>{
