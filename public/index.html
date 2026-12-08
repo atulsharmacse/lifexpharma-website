@@ -595,9 +595,10 @@ dialog::backdrop{background:rgba(6,20,13,.6)}
         </select>
       </label>
       <label for="f-msg">Message<textarea id="f-msg" name="message" placeholder="Product name, quantity or what you would like to make"></textarea></label>
-      <button class="btn or" type="submit" style="justify-self:start">Send on WhatsApp</button>
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <button class="btn or" type="submit" id="f-send" style="justify-self:start">Send enquiry</button>
       <p class="ok" id="ok" role="status"></p>
-      <p class="note">Your enquiry opens in WhatsApp to +91 70154 46368, ready to send.</p>
+      <p class="note">Your enquiry is emailed to our team at Lifexpertpharmaceuticals@gmail.com. Prefer chat? <a href="https://wa.me/917015446368" target="_blank" rel="noopener">WhatsApp us</a>.</p>
     </form>
   </div>
 </section>
@@ -814,14 +815,25 @@ function openP(ix){
 }
 document.getElementById("d-x").addEventListener("click",()=>dlg.close());
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
-document.getElementById("enq").addEventListener("submit",e=>{
-  e.preventDefault();const f=e.target,ok=document.getElementById("ok");
-  const n=f.name.value.trim(),ph=f.phone.value.trim();
+document.getElementById("enq").addEventListener("submit",async e=>{
+  e.preventDefault();const f=e.target,ok=document.getElementById("ok"),btn=document.getElementById("f-send");
+  const n=f.name.value.trim(),ph=f.phone.value.trim(),em=f.email.value.trim();
   if(!n||!ph){ok.textContent="Please add your name and phone number.";ok.classList.add("show");(n?f.phone:f.name).focus();return}
-  const txt=`Enquiry from lifexpharma.com\nName: ${n}\nPhone: ${ph}\nEmail: ${f.email.value.trim()}\nInterest: ${f.type.value}\n${f.message.value.trim()}`;
-  const url="https://wa.me/917015446368?text="+encodeURIComponent(txt);
-  ok.innerHTML="";ok.append("Thank you, "+n+". ");const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener";a.textContent="Open WhatsApp to send your enquiry";ok.append(a);ok.classList.add("show");
-  try{window.open(url,"_blank","noopener")}catch(_){}
+  if(f._honey.value)return;
+  const txt=`Enquiry from lifexpharma.com\nName: ${n}\nPhone: ${ph}\nEmail: ${em}\nInterest: ${f.type.value}\n${f.message.value.trim()}`;
+  const wa="https://wa.me/917015446368?text="+encodeURIComponent(txt);
+  btn.disabled=true;btn.textContent="Sending...";ok.classList.remove("show");
+  const data={name:n,phone:ph,email:em||"(not given)",interest:f.type.value,message:f.message.value.trim()||"(no message)",_subject:"New website enquiry: "+n+" ("+f.type.value+")",_template:"table",_captcha:"false"};
+  if(em)data._replyto=em;
+  try{
+    const r=await fetch("https://formsubmit.co/ajax/Lifexpertpharmaceuticals@gmail.com",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||String(j.success)==="false")throw new Error(j.message||r.status);
+    ok.textContent="Thank you, "+n+". Your enquiry has been sent and our team will contact you soon.";f.reset();
+  }catch(err){
+    ok.innerHTML="";ok.append("Sorry, the form could not be sent just now. ");const a=document.createElement("a");a.href=wa;a.target="_blank";a.rel="noopener";a.textContent="Send it on WhatsApp instead";ok.append(a);
+  }
+  ok.classList.add("show");btn.disabled=false;btn.textContent="Send enquiry";
 });
 render();
 {
