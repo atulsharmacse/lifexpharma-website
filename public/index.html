@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lifexpert Pharmaceuticals</title>
+<meta name="claude:search" content="Animated website for Lifexpert Pharmaceuticals with falling leaves, a scroll story where herbs are ground and filled into a labelled bottle, and a sideways manufacturing timeline. Website for Lifexpert Pharmaceuticals, an Ayurvedic and nutraceutical manufacturer in Kalka, Haryana. Visitors browse a searchable catalogue, as product cards or a list table with ingredients and pack sizes, of syrups, oils, capsules, protein powders and personal care products, read about third party manufacturing and quality, and send an enquiry. Herbal green and saffron orange company site with illustrated product packs.">
+<meta name="description" content="Lifexpert Pharmaceuticals Pvt. Ltd. is an ISO 9001:2015 and WHO-GMP compliance certified manufacturer of Ayurvedic and nutraceutical products in Kalka, Haryana, offering third party manufacturing and private labelling.">
+<link rel="icon" href="images/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  calm, trustworthy manufacturer: herbal tradition with laboratory care
+   IDEA   an apothecary shelf: real pack forms (amber syrup, dropper, tube, tub) standing on a ledge among leaves
+   PICTURE a lit shelf of Lifexpert packs in the hero; every catalogue card shows its own pack form
+   COLOUR deep herbal green ground, white, saffron orange #f5821f from the logo as the accent, leaf green support
+   TYPE   Plus Jakarta Sans 800 display + Inter text
+   LAYOUT laptop: title and actions left, shelf picture right over a full-bleed green band; phone: title, shelf, actions */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1712);--ink:light-dark(#13201a,#e8f0eb);--mute:light-dark(#4d5e55,#a9bab0);--deep:light-dark(#0f3d2a,#0a2a1d);--deep2:light-dark(#165237,#103a28);--or:#f5821f;--or-ink:light-dark(#b85500,#ffa65a);--leaf:light-dark(#3f9a2d,#7edc2a);--line:light-dark(#dde6e0,#22352b);--soft:light-dark(#f2f7f3,#122219);--card:light-dark(#ffffff,#13241b)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,54px);font-weight:800}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:800}
+h3{font-size:18px;font-weight:700;line-height:1.25}
+p{margin:0}
+a{color:inherit}
+img{max-width:100%}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(44px,6vw,88px);padding-inline:max(5vw,16px)}
+.lede{font-size:17px;color:var(--mute);max-width:62ch}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font:600 15px Inter,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn.or{background:var(--or);color:#1b0f02}
+.btn.or:hover{background:#ff9636}
+.btn.ghost{border-color:currentColor;background:none;color:inherit}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+/* header */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.lg{height:46px;width:auto;display:block}
+.lg-d{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lg-l{display:none}:root:not([data-theme=light]) .lg-d{display:block}}
+:root[data-theme=dark] .lg-l{display:none}
+:root[data-theme=dark] .lg-d{display:block}
+@media(max-width:520px){.lg{height:38px}}
+.brand b{font:800 20px "Plus Jakarta Sans",sans-serif;letter-spacing:-.02em}
+.brand b span{color:var(--or-ink)}
+.brand small{display:block;font-size:12px;color:var(--mute);line-height:1.1}
+.links{display:flex;gap:4px;flex-wrap:wrap}
+.links a{padding:10px 12px;border-radius:8px;text-decoration:none;font-weight:500;font-size:15px}
+.links a:hover{background:var(--soft)}
+@media(max-width:760px){.links{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap}.links a{flex:none}.nav .btn{min-height:40px;padding:0 14px}}
+/* hero */
+.hero{background:linear-gradient(160deg,var(--deep),var(--deep2));color:#f1f7f3}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;padding:clamp(40px,5.5vw,80px) max(5vw,16px) clamp(70px,7vw,100px)}
+.h1{font-size:clamp(34px,5vw,54px);font-weight:800}
+.hero{position:relative}
+.sctl{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;align-items:center;gap:10px}
+.sbtn{width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);background:rgba(0,0,0,.15);color:#fff;font-size:26px;line-height:1;cursor:pointer}
+.sbtn:hover{background:rgba(255,255,255,.15)}
+.dots{display:flex}
+.dots button{width:36px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
+.dots button::after{content:"";width:10px;height:10px;border-radius:5px;background:rgba(255,255,255,.4)}
+.dots button[aria-current=true]::after{width:26px;background:var(--or)}
+.fan{position:relative;aspect-ratio:6/5;max-width:560px;width:100%;margin-inline:auto}
+.fan .ph{position:absolute;width:46%;aspect-ratio:1;border-radius:18px;overflow:hidden;box-shadow:0 20px 40px -18px rgba(0,0,0,.6);background:#fff;border:5px solid #fff}
+.fan .ph .pack{width:100%;height:100%;aspect-ratio:auto}
+.fan .ph:nth-child(1){left:2%;top:20%;transform:rotate(-7deg)}
+.fan .ph:nth-child(2){left:26%;top:4%;z-index:2;width:50%}
+.fan .ph:nth-child(3){right:2%;top:24%;transform:rotate(6deg)}
+.hero p.lede{color:#c9dcd0;margin:18px 0 26px}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap}
+.hero .facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:30px;font-size:14px;color:#cfe3d6}
+.hero .facts span{display:flex;align-items:center;gap:8px}
+.hero .facts i{width:8px;height:8px;border-radius:50%;background:var(--or);display:inline-block}
+.shelf{position:relative;aspect-ratio:6/5}
+.shelf svg{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.fan{order:2;max-width:420px}.shelf{order:2;max-width:560px;width:100%;margin:0 auto}.hero .acts{order:3}}
+/* services strip */
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;margin-top:34px}
+.svc article{padding:24px;border-radius:16px;background:var(--soft);border:1px solid var(--line)}
+.svc svg{width:44px;height:44px;margin-bottom:14px}
+.svc p{color:var(--mute);margin-top:8px;font-size:15px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+/* categories */
+.cats{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 18px}
+.chip{min-height:42px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.tools input{flex:1 1 260px;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;font:16px Inter,sans-serif}
+.count{color:var(--mute);font-size:14px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:18px;margin-top:22px}
+.card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);text-align:left;color:inherit;font:inherit;padding:0;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px -14px rgba(15,61,42,.45)}
+.pack{aspect-ratio:1;display:grid;place-items:center;position:relative;background:var(--tint)}
+.pack img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.pack svg{width:62%;height:62%}
+.card .body{padding:14px 16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tag{font-size:13px;color:var(--or-ink);font-weight:600}
+.card p{font-size:14px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.mm{position:relative}
+.mmb{white-space:nowrap;flex:none;min-height:44px;padding:0 12px;border:0;border-radius:8px;background:none;color:inherit;font:500 15px Inter,sans-serif;cursor:pointer}
+.mmb:hover,.mmb[aria-expanded=true]{background:var(--soft)}
+.mmp{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);width:min(880px,94vw);background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 48px -20px rgba(0,0,0,.35);padding:22px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;z-index:40}
+.mmp[hidden]{display:none}
+.mmp h4,.cg h3{margin:0 0 8px;font:700 15px "Plus Jakarta Sans",sans-serif;color:var(--or-ink)}
+.mmp ul,.cg ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.mmp a,.cg a{display:flex;justify-content:space-between;gap:8px;padding:7px 8px;border-radius:8px;text-decoration:none;font-size:14px}
+.mmp a:hover,.cg a:hover{background:var(--soft)}
+.mmp a small,.cg a small{color:var(--mute);white-space:nowrap}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;margin-top:28px}
+.cg{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.cg h3{font-size:18px;color:var(--ink);display:flex;align-items:center;gap:10px}
+.cg h3 i{width:12px;height:12px;border-radius:50%;background:var(--or)}
+.cg a{font-size:15px}
+.cg a:hover{background:var(--soft)}
+@media(max-width:760px){.mm{position:static}.mmp{position:fixed;top:auto;left:8px;right:8px;transform:none;width:auto;max-height:70vh;overflow:auto;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:8px}}
+@media(max-width:460px){.mmp{grid-template-columns:minmax(0,1fr)}}
+#forms .chip{font-weight:600}
+#forms .chip[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#1b0f02}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{min-height:43px;padding:0 16px;border:0;background:var(--card);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--deep);color:#fff}
+.tbl{margin-top:22px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.tbl table{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{background:var(--deep);color:#fff;text-align:left;font-weight:600;padding:12px;font-size:14px}
+.tbl td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:middle}
+.tbl tr:nth-child(even) td{background:var(--soft)}
+.tbl td.sr{color:var(--mute);width:3em}
+.tbl td.im{width:76px}
+.tbl td.im .pack{width:56px;border-radius:10px;overflow:hidden}
+.tbl td.nm button{background:none;border:0;padding:0;font:700 15px "Plus Jakarta Sans",sans-serif;color:var(--ink);text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.tbl td.pk{white-space:nowrap}
+.tbl td.cp{color:var(--mute)}
+@media(max-width:600px){.tbl thead{display:none}.tbl tr{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 12px;padding:12px;border-top:1px solid var(--line)}.tbl td{border:0;padding:0;background:none!important}.tbl td.sr{display:none}.tbl td.im{grid-row:span 3;width:auto}.tbl td.pk,.tbl td.fm{font-size:13px;color:var(--mute)}}
+.empty{padding:40px;text-align:center;color:var(--mute);border:1.5px dashed var(--line);border-radius:16px;margin-top:22px}
+/* quality */
+.quality{background:var(--deep);color:#eef6f1}
+.quality .lede{color:#c9dcd0}
+.qrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:1px;background:rgba(255,255,255,.14);border-radius:16px;overflow:hidden;margin-top:34px}
+.qrow div{background:var(--deep);padding:24px}
+.qrow b{display:block;font:800 22px "Plus Jakarta Sans",sans-serif;color:#ffb067;margin-bottom:6px}
+.qrow span{font-size:15px;color:#cfe3d6}
+/* process */
+.steps{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:18px;counter-reset:s}
+.steps li{border-top:3px solid var(--or);padding-top:14px}
+.steps li p{color:var(--mute);font-size:15px;margin-top:6px}
+/* contact */
+.contact{background:var(--soft)}
+.cinfo{display:grid;gap:18px;margin-top:24px}
+.cinfo div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px}
+.cinfo svg{width:24px;height:24px;color:var(--or-ink);margin-top:2px}
+.cinfo b{display:block;font-weight:600}
+.cinfo span,.cinfo a{color:var(--mute)}
+form{display:grid;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,30px)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:520px){.two{grid-template-columns:minmax(0,1fr)}}
+label{display:grid;gap:6px;font-size:14px;font-weight:500}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;width:100%}
+textarea{min-height:110px;resize:vertical}
+.note{font-size:13px;color:var(--mute)}
+.ok{display:none;padding:12px 14px;border-radius:10px;background:color-mix(in srgb,var(--leaf) 16%,transparent);font-size:14px}
+.ok.show{display:block}
+/* footer */
+footer{background:#0a2219;color:#cfe3d6;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:30px}
+footer h3{color:#fff;font-size:16px;margin-bottom:10px}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+footer a{text-decoration:none}
+footer a:hover{color:#fff;text-decoration:underline}
+.legal{border-top:1px solid rgba(255,255,255,.12);margin-top:34px;padding-top:18px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:13px;color:#9fb8a9}
+details summary{cursor:pointer}
+.reels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;margin-top:30px}
+.ig{display:flex;justify-content:center}
+.ig .instagram-media{margin:0!important;width:100%!important;max-width:420px!important;min-width:0!important;border:0!important;border-radius:16px!important;background:none!important;padding:0!important}
+.igfb{display:grid;place-items:center;gap:10px;text-align:center;aspect-ratio:4/5;padding:24px;border-radius:16px;text-decoration:none;color:#fff;background:linear-gradient(140deg,#f5821f,#c2416b 55%,#6a3fb5)}
+.igfb b{font:700 20px "Plus Jakarta Sans",sans-serif}
+.igfb span{font-size:14px;opacity:.9}
+@media(max-width:860px){footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:520px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+.wa{position:fixed;right:18px;bottom:18px;z-index:30;display:flex;align-items:center;gap:8px;background:#1f9d55;color:#fff;border-radius:999px;padding:0 18px;min-height:50px;font-weight:600;text-decoration:none;box-shadow:0 8px 20px -8px rgba(0,0,0,.5)}
+.wa svg{width:22px;height:22px}
+/* dialog */
+dialog{border:0;border-radius:20px;padding:0;max-width:min(760px,94vw);width:100%;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(6,20,13,.6)}
+.dlg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.dlg .pack{aspect-ratio:auto;min-height:280px}
+.dlg .in{padding:26px;display:grid;gap:12px;align-content:start}
+.dlg .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);color:var(--ink);font-size:22px;cursor:pointer}
+@media(max-width:600px){.dlg{grid-template-columns:minmax(0,1fr)}.dlg .pack{min-height:200px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}.leafsway{animation:none!important}}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.leafsway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 6s ease-in-out infinite}
+/* ---------- motion edition ---------- */
+:root{--forest:#0b2a1c;--forest2:#113d28;--lg:#6cb52d;--og:#f39221}
+.mhero{position:relative;min-height:min(100svh,940px);background:radial-gradient(120% 90% at 75% 40%,#1a5233 0%,#0e3322 45%,#071c12 100%);color:#eef7ee;overflow:hidden;display:grid;align-items:center}
+#leaves{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.glow{position:absolute;width:60vmax;height:60vmax;right:-15vmax;top:-10vmax;background:radial-gradient(circle,rgba(243,146,33,.22),transparent 60%);filter:blur(10px);pointer-events:none;animation:breathe 9s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.12) translate(-3%,4%)}}
+.mh-in{position:relative;z-index:2;max-width:1240px;margin:0 auto;width:100%;padding:clamp(48px,7vw,100px) max(5vw,16px) clamp(80px,9vw,120px);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:clamp(24px,4vw,64px);align-items:center}
+.kick{font-size:14px;font-weight:600;color:#cfe9b8;margin:0 0 18px}
+.mhero h1{font-size:clamp(42px,7vw,92px);line-height:.98;letter-spacing:-.035em;font-weight:800;color:#fff}
+.wsplit .w{display:inline-block;white-space:nowrap}
+.wsplit .w>span{display:inline-block;opacity:0;transform:translateY(40%) rotate(4deg);animation:wup .9s cubic-bezier(.2,.7,.1,1) forwards}
+.wsplit .w.hw>span{color:#9be05a}
+.wsplit .w.hw:last-child>span{color:#ffb067}
+@keyframes wup{to{opacity:1;transform:none}}
+.mh-lede{font-size:18px;color:#c6dccd;max-width:58ch;margin:24px 0 30px}
+.mhero .acts{display:flex;gap:12px;flex-wrap:wrap}
+.mhero .btn.ghost{color:#fff}
+.seal{position:relative;max-width:460px;width:100%;margin:0 auto;aspect-ratio:1}
+.seal svg{width:100%;height:100%;overflow:visible}
+.spin{transform-origin:200px 200px;animation:spin 26s linear infinite}
+.spin.rev{animation-direction:reverse;animation-duration:40s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.scrollcue{position:absolute;left:50%;bottom:22px;z-index:3;width:28px;height:44px;border:2px solid rgba(255,255,255,.5);border-radius:16px;transform:translateX(-50%)}
+.scrollcue span{position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{60%{transform:translateY(14px);opacity:0}}
+@media(max-width:860px){.mh-in{grid-template-columns:minmax(0,1fr)}.seal{max-width:300px;order:-1}}
+/* marquee */
+.marquee{background:var(--og);color:#1b0f02;overflow:hidden;padding:18px 0;border-block:1px solid #c96f0d}
+.mq-track{display:flex;width:max-content;animation:mq 38s linear infinite}
+.mq-track span{font:800 clamp(26px,3.6vw,44px)/1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.02em;padding:0 22px;display:flex;align-items:center;gap:44px;white-space:nowrap}
+.mq-track span::after{content:"";width:18px;height:18px;background:#0b2a1c;border-radius:50% 0;transform:rotate(45deg)}
+.mq-track span:nth-child(even){color:transparent;-webkit-text-stroke:1.5px #1b0f02}
+.marquee:hover .mq-track{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* story */
+.story{background:#071c12;color:#eef7ee;position:relative}
+.st-pin{min-height:100svh;max-width:1340px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(16px,3vw,48px);align-items:center;padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.st-caps{position:relative;min-height:300px}
+.st-step{color:var(--og);font-weight:700;font-size:15px;margin:0 0 14px}
+.cap{position:absolute;top:36px;left:0;right:0;opacity:0;transform:translateY(24px);transition:opacity .5s,transform .5s}
+.cap.on{opacity:1;transform:none}
+.cap h2{font-size:clamp(30px,4vw,52px);color:#fff}
+.cap p{color:#b9d1c0;margin-top:14px;font-size:17px;max-width:44ch}
+.st-bar{position:absolute;left:0;bottom:0;width:min(320px,100%);height:4px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden}
+.st-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--lg),var(--og))}
+.st-stage svg{width:100%;height:auto;max-height:86svh;display:block;margin:0 auto}
+.hl{font:600 17px Inter,sans-serif;fill:#cfe9b8}
+.herb{transform-box:fill-box}
+#packs .pk,.stamp{opacity:0}
+@media(max-width:860px){.st-pin{grid-template-columns:minmax(0,1fr);align-content:center}.st-caps{min-height:230px;order:2}.st-stage svg{max-height:52svh}.cap h2{font-size:28px}.cap p{font-size:15px}}
+.story.static .cap{position:static;opacity:1;transform:none;margin-bottom:22px}
+.story.static .st-caps{min-height:0}.story.static .st-bar{display:none}
+.story.static #packs .pk,.story.static .stamp,.story.static #bottle,.story.static #label{opacity:1}
+.story.static .herb{opacity:.25}
+/* about */
+.about2{background:var(--bg)}
+.ab-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.stats div{background:linear-gradient(150deg,var(--forest),var(--forest2));color:#eef7ee;border-radius:18px;padding:22px}
+.stats b{display:block;font:800 clamp(34px,4.4vw,54px)/1 "Plus Jakarta Sans",sans-serif;color:#9be05a;letter-spacing:-.03em;margin-bottom:8px;font-variant-numeric:tabular-nums}
+.stats div:nth-child(even) b{color:#ffb067}
+.stats span{font-size:14px;color:#c6dccd}
+@media(max-width:860px){.ab-grid{grid-template-columns:minmax(0,1fr)}}
+.tilt{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s;transform-style:preserve-3d}
+.tilt:hover{box-shadow:0 24px 40px -24px rgba(11,42,28,.5)}
+/* process */
+.process{background:linear-gradient(180deg,#0b2a1c,#123f29);color:#eef7ee;overflow:hidden}
+.pr-pin{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:clamp(40px,6vw,80px) 0}
+.pr-head{max-width:1240px;margin:0 auto 34px;padding:0 max(5vw,16px);width:100%}
+.pr-head h2{color:#fff;max-width:20ch}
+.pr-head p{color:#b9d1c0;margin-top:12px;max-width:56ch;font-size:17px}
+.pr-track{display:flex;gap:22px;padding:0 max(5vw,16px) 0 max(max(5vw,16px),calc((100vw - 1240px)/2 + max(5vw,16px)));width:max-content}
+.pr-card{width:min(78vw,380px);flex:none;border-radius:24px;padding:28px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;gap:10px;min-height:340px;position:relative}
+.pr-card h3{color:#fff;font-size:24px}
+.pr-card p{color:#b9d1c0}
+.pr-card svg{margin-top:auto;width:150px}
+.pr-n{font:800 64px/1 "Plus Jakarta Sans",sans-serif;color:transparent;-webkit-text-stroke:1.5px var(--og)}
+.pr-cta{background:var(--og);color:#1b0f02;justify-content:center}
+.pr-cta h3,.pr-cta p{color:#1b0f02}
+.pr-cta .btn.or{background:#0b2a1c;color:#fff;align-self:flex-start}
+.process.static .pr-track{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px}
+.process.static .pr-card{scroll-snap-align:start}
+/* featured */
+.feat{background:var(--soft);padding-block:clamp(44px,6vw,88px);overflow:hidden}
+.ft-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.ft-ctl{display:flex;gap:10px}
+.sbtn.dk{border-color:var(--line);background:var(--card);color:var(--ink)}
+.ft-track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px max(5vw,16px) 10px;scrollbar-width:none}
+.ft-track::-webkit-scrollbar{display:none}
+.ft-card{flex:0 0 min(70vw,250px);scroll-snap-align:start;border-radius:20px;background:var(--card);border:1px solid var(--line);overflow:hidden;text-align:left;padding:0;cursor:pointer;color:inherit;font:inherit;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.ft-card:hover{transform:translateY(-6px) rotate(-1deg)}
+.ft-card .pack{aspect-ratio:1}
+.ft-card div.t{padding:14px 16px 18px}
+.ft-card h3{font-size:17px}
+.ft-card span{font-size:13px;color:var(--or-ink);font-weight:600}
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.mag{transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+/* cursor glow */
+.cglow{position:fixed;left:0;top:0;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;background:radial-gradient(circle,rgba(108,181,45,.18),transparent 65%);pointer-events:none;z-index:1;mix-blend-mode:screen;opacity:0;transition:opacity .4s}
+@media(hover:hover){.cglow.on{opacity:1}}
+/* categories dark */
+#categories{background:#0b2a1c!important;color:#eef7ee}
+#categories h2{color:#fff}
+#categories .lede{color:#b9d1c0}
+#categories .cg{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12);transition:transform .35s,background .35s}
+#categories .cg:hover{transform:translateY(-4px);background:rgba(255,255,255,.08)}
+#categories .cg h3{color:#fff}
+#categories .cg a{color:#dcebe0}
+#categories .cg a:hover{background:rgba(255,255,255,.08)}
+#categories .cg a small{color:#9fc2a9}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.wsplit .w>span{animation:none;transform:none;opacity:1}.spin,.glow,.mq-track,.scrollcue span{animation:none}.cap{transition:none}}
+
+</style>
+</head>
+<body>
+<header>
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="#top" aria-label="Lifexpert Pharmaceuticals Pvt. Ltd. home"><img class="lg lg-l" src="images/logo.png" alt="Lifexpert Pharmaceuticals Pvt. Ltd." width="600" height="140"><img class="lg lg-d" src="images/logo-light.png" alt="" width="600" height="140"></a>
+    <div class="links">
+      <a href="#story">Our process</a>
+      <a href="#about">About</a>
+      <a href="#manufacturing">Manufacturing</a>
+      <div class="mm" id="mm"><button class="mmb" id="mmb" aria-expanded="false" aria-controls="mmp">Categories <span aria-hidden="true">▾</span></button><div class="mmp" id="mmp" hidden></div></div>
+      <a href="#products">Products</a>
+      <a href="#social">Videos</a>
+      <a href="#quality">Quality</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a class="btn or" href="#contact">Send enquiry</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="mhero" id="home">
+  <canvas id="leaves" aria-hidden="true"></canvas>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="mh-in">
+    <div class="mh-copy">
+      <p class="kick rv">Ayurveda · Nutraceuticals · Third party manufacturing</p>
+      <h1 class="wsplit" id="mh-title">Nature’s care, scientifically assured.</h1>
+      <p class="mh-lede rv">Lifexpert Pharmaceuticals turns time-tested herbs and modern nutrition science into syrups, capsules, oils and protein powders, made for your brand in our ISO 9001:2015 and WHO-GMP compliance certified plant in Kalka.</p>
+      <div class="acts rv">
+        <a class="btn or mag" href="#contact">Start your brand</a>
+        <a class="btn ghost mag" href="#story">Watch how it’s made ↓</a>
+      </div>
+    </div>
+    <div class="seal" aria-hidden="true">
+      <svg viewBox="0 0 400 400">
+        <defs><path id="ring" d="M200 200m-160 0a160 160 0 1 1 320 0a160 160 0 1 1-320 0"/>
+        <radialGradient id="orb" cx="40%" cy="35%"><stop offset="0" stop-color="#2d7a44"/><stop offset="1" stop-color="#0b2a1c"/></radialGradient></defs>
+        <g class="spin"><text font-size="17" font-weight="700" letter-spacing="2.6" fill="#cfe9b8"><textPath href="#ring">ISO 9001:2015 · WHO-GMP COMPLIANCE · THIRD PARTY MANUFACTURING · PRIVATE LABEL ·</textPath></text></g>
+        <circle cx="200" cy="200" r="128" fill="url(#orb)" stroke="#6cb52d" stroke-opacity=".5" stroke-width="2"/>
+        <g class="spin rev" opacity=".5"><circle cx="200" cy="200" r="112" fill="none" stroke="#f39221" stroke-dasharray="2 10" stroke-width="3"/></g>
+        <image href="images/icon.png" x="132" y="132" width="136" height="136"/>
+      </svg>
+    </div>
+  </div>
+  <a class="scrollcue" href="#story" aria-label="Scroll to the story"><span></span></a>
+</section>
+
+<div class="marquee" aria-label="Product forms we make">
+  <div class="mq-track"><span>Syrups</span><span>Capsules</span><span>Tablets</span><span>Protein powders</span><span>Herbal oils</span><span>Roll-ons</span><span>Drops</span><span>Sachets</span><span>Kadha</span><span>Toothpaste</span><span>Face wash</span><span>Serums</span><span>Syrups</span><span>Capsules</span><span>Tablets</span><span>Protein powders</span><span>Herbal oils</span><span>Roll-ons</span><span>Drops</span><span>Sachets</span><span>Kadha</span><span>Toothpaste</span><span>Face wash</span><span>Serums</span></div>
+</div>
+
+<section class="story" id="story">
+  <div class="st-pin">
+    <div class="st-caps">
+      <p class="st-step">From leaf to label</p>
+      <div class="cap on"><h2>It starts in the herb garden.</h2><p>Tulsi, Ashwagandha, Amla, Giloy and Haldi: the classic Ayurvedic herbs behind our formulations.</p></div>
+      <div class="cap"><h2>Ground and blended with care.</h2><p>Raw materials are checked, measured and processed to a set formula, batch after batch.</p></div>
+      <div class="cap"><h2>Formulated and filled.</h2><p>Syrups, suspensions and tonics are filled into bottles on our production line in Kalka.</p></div>
+      <div class="cap"><h2>Finished under your label.</h2><p>Your brand on the pack. We handle third party manufacturing and private labelling end to end.</p></div>
+      <div class="cap"><h2>Every format, one certified plant.</h2><p>Capsules, protein powders, oils, toothpaste and more, made under an ISO 9001:2015 and WHO-GMP compliance certified quality system.</p></div>
+      <div class="st-bar"><i id="st-prog"></i></div>
+    </div>
+    <div class="st-stage">
+      <svg id="stage" viewBox="0 0 800 800" aria-hidden="true">
+        <defs>
+          <radialGradient id="sg" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#1d5a35"/><stop offset="1" stop-color="#0b2a1c" stop-opacity="0"/></radialGradient>
+          <linearGradient id="stone" x1="0" x2="1"><stop offset="0" stop-color="#8d8a80"/><stop offset=".5" stop-color="#c9c4b6"/><stop offset="1" stop-color="#76736a"/></linearGradient>
+          <linearGradient id="amber" x1="0" x2="1"><stop offset="0" stop-color="#7a3304"/><stop offset=".45" stop-color="#c8640f"/><stop offset="1" stop-color="#6b2c03"/></linearGradient>
+          <linearGradient id="syr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0a020"/><stop offset="1" stop-color="#8a3c06"/></linearGradient>
+          <clipPath id="bclip"><path d="M372 300h56v26c38 12 44 34 44 54v250c0 8-6 14-14 14H342c-8 0-14-6-14-14V380c0-20 6-42 44-54Z"/></clipPath>
+          <path id="lf2" d="M0 0C-12-16-10-40 0-56 10-40 12-16 0 0Z"/>
+        </defs>
+        <circle cx="400" cy="400" r="380" fill="url(#sg)"/>
+        <!-- herbs -->
+        <g class="herb" id="h-tulsi" transform="translate(150 190)">
+          <path d="M0 90C2 50 -2 20 0-30" stroke="#3d7a2a" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <use href="#lf2" fill="#5aa832" transform="translate(0 -26) rotate(-38) scale(1.1)"/><use href="#lf2" fill="#6cb52d" transform="translate(0 -26) rotate(38) scale(1.1)"/>
+          <use href="#lf2" fill="#4c9a2a" transform="translate(0 16) rotate(-62) scale(1.2)"/><use href="#lf2" fill="#5aa832" transform="translate(0 16) rotate(62) scale(1.2)"/>
+          <use href="#lf2" fill="#6cb52d" transform="translate(0 -30) scale(.9)"/>
+          <text y="130" text-anchor="middle" class="hl">Tulsi</text>
+        </g>
+        <g class="herb" id="h-amla" transform="translate(630 170)">
+          <circle r="40" fill="#b5d65a"/><circle r="40" fill="none" stroke="#8fb33c" stroke-width="2"/>
+          <path d="M0-40C-14-14-14 14 0 40M0-40C14-14 14 14 0 40M-38-12C-10-4 10-4 38-12" stroke="#93b844" stroke-width="2" fill="none"/>
+          <circle cx="-13" cy="-14" r="8" fill="#fff" opacity=".35"/>
+          <circle cx="60" cy="28" r="28" fill="#a6cc4b"/><circle cx="52" cy="20" r="6" fill="#fff" opacity=".35"/>
+          <text y="100" x="20" text-anchor="middle" class="hl">Amla</text>
+        </g>
+        <g class="herb" id="h-ashwa" transform="translate(130 470)">
+          <path d="M0-50C6-10-4 20 4 60M4 10C-20 30-40 34-56 52M2 24C24 40 34 60 40 80M0-10C-24 0-34-8-48-22" stroke="#9a6a3a" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M0-50C6-10-4 20 4 60" stroke="#c49563" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <text y="120" text-anchor="middle" class="hl">Ashwagandha</text>
+        </g>
+        <g class="herb" id="h-giloy" transform="translate(670 430)">
+          <path d="M0 40C-50 10-50-40-18-44-6-46 0-36 0-30 0-36 6-46 18-44 50-40 50 10 0 40Z" fill="#3f9a2d"/>
+          <path d="M0 36V-26M0 0L-22-18M0 10L20-10" stroke="#2a6e1d" stroke-width="2.5" fill="none"/>
+          <path d="M0-30C10-60 40-66 60-60" stroke="#6b8f2a" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <text y="90" text-anchor="middle" class="hl">Giloy</text>
+        </g>
+        <g class="herb" id="h-haldi" transform="translate(400 120)">
+          <path d="M-50 0C-50-18-30-22-20-14-12-30 8-30 14-16 26-26 46-20 46-4 58 0 58 20 44 24 30 30-30 30-44 22-56 18-58 6-50 0Z" fill="#e69a1f"/>
+          <path d="M-30 4C-10 10 20 10 36 4" stroke="#c47a10" stroke-width="2" fill="none"/>
+          <text y="70" text-anchor="middle" class="hl">Haldi</text>
+        </g>
+        <!-- mortar -->
+        <g id="mortar">
+          <ellipse cx="400" cy="728" rx="170" ry="16" fill="#000" opacity=".3"/>
+          <path d="M250 560h300c0 96-64 160-150 160S250 656 250 560Z" fill="url(#stone)"/>
+          <ellipse cx="400" cy="560" rx="150" ry="22" fill="#5d5a52"/>
+          <ellipse cx="400" cy="560" rx="150" ry="22" fill="none" stroke="#e5e0d3" stroke-width="3"/>
+          <ellipse cx="400" cy="566" rx="118" ry="12" fill="#7a9a3a" id="paste" opacity="0"/>
+          <g id="pestle"><rect x="440" y="420" width="34" height="170" rx="17" fill="url(#stone)" transform="rotate(28 457 505)"/></g>
+        </g>
+        <!-- dust -->
+        <g id="dust" fill="#b9d86a"></g>
+        <!-- bottle -->
+        <g id="bottle" opacity="0">
+          <ellipse cx="400" cy="656" rx="90" ry="12" fill="#000" opacity=".3"/>
+          <path d="M372 300h56v26c38 12 44 34 44 54v250c0 8-6 14-14 14H342c-8 0-14-6-14-14V380c0-20 6-42 44-54Z" fill="url(#amber)" opacity=".55"/>
+          <g clip-path="url(#bclip)"><rect id="liq" x="320" y="650" width="160" height="360" fill="url(#syr)"/><path id="wave" d="M320 650q20-10 40 0t40 0t40 0t40 0v10H320Z" fill="#f2b43a"/></g>
+          <path d="M372 300h56v26c38 12 44 34 44 54v250c0 8-6 14-14 14H342c-8 0-14-6-14-14V380c0-20 6-42 44-54Z" fill="none" stroke="#ffd29a" stroke-opacity=".4" stroke-width="2"/>
+          <rect x="340" y="360" width="10" height="250" rx="5" fill="#fff" opacity=".18"/>
+          <g id="cap"><rect x="366" y="262" width="68" height="44" rx="6" fill="#f39221"/><rect x="366" y="262" width="16" height="44" fill="#fff" opacity=".25"/></g>
+          <g id="label" opacity="0">
+            <rect x="336" y="440" width="128" height="140" rx="6" fill="#fffaf2"/>
+            <rect x="336" y="440" width="128" height="32" fill="#0b2a1c"/>
+            <text x="400" y="462" text-anchor="middle" font-size="15" font-weight="800" fill="#6cb52d" font-family="Plus Jakarta Sans,sans-serif">YOUR BRAND</text>
+            <rect x="352" y="490" width="80" height="9" rx="4" fill="#f39221"/>
+            <rect x="352" y="508" width="96" height="6" rx="3" fill="#a9b5ad"/><rect x="352" y="520" width="70" height="6" rx="3" fill="#a9b5ad"/>
+            <circle cx="444" cy="558" r="10" fill="#6cb52d"/>
+          </g>
+        </g>
+        <!-- packs -->
+        <g id="packs">
+          <g class="pk" transform="translate(140 520)"><rect x="-44" y="-10" width="88" height="20" rx="5" fill="#0b2a1c"/><rect x="-40" y="8" width="80" height="112" rx="12" fill="#f4f6f4"/><rect x="-40" y="34" width="80" height="54" fill="#6cb52d"/><rect x="-26" y="48" width="44" height="8" rx="3" fill="#fff"/><text y="150" text-anchor="middle" class="hl">Capsules</text></g>
+          <g class="pk" transform="translate(640 520)"><rect x="-64" y="-12" width="128" height="24" rx="6" fill="#0b2a1c"/><rect x="-60" y="10" width="120" height="120" rx="12" fill="#fafbfa"/><rect x="-60" y="38" width="120" height="62" fill="#f39221"/><rect x="-42" y="52" width="60" height="10" rx="4" fill="#fff"/><rect x="-42" y="70" width="80" height="6" rx="3" fill="#fff" opacity=".8"/><text y="160" text-anchor="middle" class="hl">Protein powder</text></g>
+          <g class="pk" transform="translate(90 300)"><rect x="-12" y="-36" width="24" height="20" rx="3" fill="#0b2a1c"/><path d="M-16-18h32v8c10 4 14 10 14 18v74c0 4-2 6-6 6h-48c-4 0-6-2-6-6V8c0-8 4-14 14-18Z" fill="#d9a441"/><rect x="-22" y="20" width="44" height="40" rx="3" fill="#fff"/><rect x="-22" y="20" width="44" height="10" fill="#3f9a2d"/><text y="112" text-anchor="middle" class="hl">Herbal oil</text></g>
+          <g class="pk" transform="translate(700 300) rotate(-8)"><path d="M-70-22h120l-8 48H-62Z" fill="#fafbfa"/><rect x="50" y="-12" width="22" height="28" rx="4" fill="#0b2a1c"/><rect x="-56" y="-10" width="60" height="9" rx="3" fill="#3f9a2d"/><rect x="-56" y="4" width="40" height="6" rx="3" fill="#f39221"/><text y="70" text-anchor="middle" class="hl">Toothpaste</text></g>
+        </g>
+        <!-- stamps -->
+        <g class="stamp" id="stamp1" transform="translate(560 220)"><circle r="62" fill="#0b2a1c" stroke="#f39221" stroke-width="4"/><circle r="52" fill="none" stroke="#f39221" stroke-dasharray="3 5"/><text y="-6" text-anchor="middle" font-size="18" font-weight="800" fill="#fff" font-family="Plus Jakarta Sans,sans-serif">ISO</text><text y="16" text-anchor="middle" font-size="14" font-weight="700" fill="#ffb067">9001:2015</text></g>
+        <g class="stamp" id="stamp2" transform="translate(240 200)"><circle r="62" fill="#0b2a1c" stroke="#6cb52d" stroke-width="4"/><circle r="52" fill="none" stroke="#6cb52d" stroke-dasharray="3 5"/><text y="-6" text-anchor="middle" font-size="18" font-weight="800" fill="#fff" font-family="Plus Jakarta Sans,sans-serif">WHO-GMP</text><text y="16" text-anchor="middle" font-size="13" font-weight="700" fill="#cfe9b8">compliance</text></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="band about2" id="about">
+  <div class="wrap">
+    <div class="ab-grid">
+      <div class="rv">
+        <h2>A growing name in Ayurveda and nutraceuticals</h2>
+        <p class="lede" style="margin-top:16px">Lifexpert Pharmaceuticals Private Limited was established in 2020 in Kalka, Haryana. We make pharmaceutical, health and wellness products and offer third party manufacturing and private labelling, helping businesses build and grow their own brands.</p>
+        <p style="margin-top:14px;color:var(--mute)">Our vision is to lead in the Ayurvedic and food pharmaceutical sectors by joining traditional knowledge with modern science, with a focus on sustainability, ethical practice and research. Quality is our first priority.</p>
+      </div>
+      <div class="stats">
+        <div class="rv"><b data-count="2020" data-plain="1">2020</b><span>Established in Kalka, Haryana</span></div>
+        <div class="rv"><b data-count="43" data-suffix="+">43+</b><span>Products in our current range</span></div>
+        <div class="rv"><b data-count="22">22</b><span>Product categories across four ranges</span></div>
+        <div class="rv"><b>ISO</b><span>9001:2015 and WHO-GMP compliance certified</span></div>
+      </div>
+    </div>
+    <div class="svc">
+      <article class="rv tilt"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#e8f4ea"/><path d="M22 34c-8-4-10-12-6-20 7 1 11 7 10 15" fill="none" stroke="#2f7a3a" stroke-width="2.4" stroke-linecap="round"/></svg><h3>Ayurvedic formulations</h3><p>Herbal syrups, oils and capsules from ingredients such as Giloy, Ashwagandha, Brahmi, Shatavari and Kalmegh.</p></article>
+      <article class="rv tilt"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#fff1e4"/><rect x="12" y="17" width="20" height="10" rx="5" fill="#f5821f"/><rect x="22" y="17" width="10" height="10" rx="5" fill="#fff" stroke="#f5821f" stroke-width="1.5"/></svg><h3>Nutraceuticals</h3><p>Multivitamin syrups, protein powders, pediatric drops, probiotics and energy drinks.</p></article>
+      <article class="rv tilt"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#e8f4ea"/><path d="M14 30c4-10 12-14 16-16M16 16c6 0 12 6 12 12" fill="none" stroke="#0f3d2a" stroke-width="2.4" stroke-linecap="round"/></svg><h3>Therapeutic care</h3><p>Targeted products such as Xportho oil for joint and muscle comfort and Xpercid for digestive wellness.</p></article>
+      <article class="rv tilt"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#fff1e4"/><path d="M15 23l5 5 10-11" fill="none" stroke="#b85500" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Personal care</h3><p>Herbal toothpaste, face wash, serum, hair oil, rose glycerine, handwash and medicated soap.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="manufacturing">
+  <div class="pr-pin">
+    <div class="pr-head">
+      <h2>Third party manufacturing, start to finish</h2>
+      <p>Launch your own Ayurvedic or nutraceutical brand without building a plant. Here is how we work with you.</p>
+    </div>
+    <div class="pr-track" id="prtrack">
+      <article class="pr-card"><span class="pr-n">1</span><h3>Tell us your product</h3><p>Share the category, composition or a product from our range you want under your brand.</p><svg viewBox="0 0 120 80" aria-hidden="true"><rect x="10" y="10" width="70" height="50" rx="8" fill="#6cb52d"/><path d="M24 60l-6 14 18-14" fill="#6cb52d"/><rect x="22" y="24" width="40" height="6" rx="3" fill="#fff"/><rect x="22" y="36" width="28" height="6" rx="3" fill="#fff" opacity=".7"/><circle cx="96" cy="40" r="16" fill="#f39221"/></svg></article>
+      <article class="pr-card"><span class="pr-n">2</span><h3>Formulation and samples</h3><p>We confirm the formula, pack size and packaging, and share samples for approval.</p><svg viewBox="0 0 120 80" aria-hidden="true"><path d="M44 10h20v22l20 34c3 6-1 10-6 10H30c-5 0-9-4-6-10l20-34Z" fill="#fff" opacity=".15" stroke="#cfe9b8" stroke-width="3"/><path d="M32 54h44l6 12c2 4-1 6-4 6H30c-3 0-6-2-4-6Z" fill="#6cb52d"/><circle cx="50" cy="44" r="4" fill="#cfe9b8"/><circle cx="60" cy="36" r="3" fill="#cfe9b8"/></svg></article>
+      <article class="pr-card"><span class="pr-n">3</span><h3>Your label and pack</h3><p>Your brand artwork goes on the pack, with the regulatory details the product needs.</p><svg viewBox="0 0 120 80" aria-hidden="true"><rect x="40" y="6" width="40" height="70" rx="8" fill="#c8640f"/><rect x="40" y="26" width="40" height="34" fill="#fffaf2"/><rect x="46" y="32" width="28" height="6" rx="3" fill="#0b2a1c"/><rect x="46" y="44" width="20" height="5" rx="2" fill="#f39221"/></svg></article>
+      <article class="pr-card"><span class="pr-n">4</span><h3>Manufacture and dispatch</h3><p>Production under our certified quality system, then packed and dispatched to you.</p><svg viewBox="0 0 120 80" aria-hidden="true"><rect x="6" y="26" width="70" height="36" rx="4" fill="#f39221"/><path d="M76 36h20l14 14v12H76Z" fill="#fff" opacity=".85"/><circle cx="28" cy="66" r="9" fill="#0b2a1c" stroke="#cfe9b8" stroke-width="3"/><circle cx="92" cy="66" r="9" fill="#0b2a1c" stroke="#cfe9b8" stroke-width="3"/></svg></article>
+      <article class="pr-card pr-cta"><h3>Ready to make your product?</h3><p>Syrups, capsules, tablets, powders, oils, drops, creams and personal care.</p><a class="btn or mag" href="#contact">Discuss your product</a></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="categories" style="background:var(--soft)">
+  <div class="wrap">
+    <h2>Product categories</h2>
+    <p class="lede" style="margin-top:12px">Our range by product type, across pharma, Ayurvedic, nutraceutical and derma care. Choose a category to see its products, or enquire about any form for third party manufacturing.</p>
+    <div class="cgrid" id="cgrid"></div>
+  </div>
+</section>
+
+<section class="feat" id="featured">
+  <div class="wrap">
+    <div class="ft-head">
+      <h2 class="rv">Bestsellers from our range</h2>
+      <div class="ft-ctl"><button class="sbtn dk" id="fprev" aria-label="Previous products">‹</button><button class="sbtn dk" id="fnext" aria-label="Next products">›</button></div>
+    </div>
+  </div>
+  <div class="ft-track" id="ftrack" tabindex="0" aria-label="Featured products"></div>
+</section>
+
+<section class="band" id="products">
+  <div class="wrap">
+    <h2>Our products</h2>
+    <p class="lede" style="margin-top:12px">Our range across Ayurveda, nutrition and personal care. Select a product to read more, or ask us about it for your own brand.</p>
+    <div class="tools" style="margin:22px 0 10px"><label for="fsel" style="flex:1 1 280px">Category<select id="fsel"></select></label></div>
+    <div class="cats" id="cats" role="group" aria-label="Filter by health area" style="margin-top:0"></div>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Search products or ingredients, such as Giloy or protein" aria-label="Search products">
+      <span class="count" id="count"></span>
+      <div class="seg" role="group" aria-label="View"><button id="v-grid" aria-pressed="true">Grid</button><button id="v-list" aria-pressed="false">List</button></div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p style="margin-top:26px"><a class="btn ghost" href="#social" style="color:var(--or-ink)">▶ See our products in action on Instagram</a></p>
+    <p class="note" style="margin-top:22px">These products are not intended to diagnose, treat, cure or prevent any disease. Please read the label and consult a healthcare professional before use.</p>
+  </div>
+</section>
+
+<section class="band" id="social" style="padding-block:clamp(36px,4vw,56px)">
+  <div class="wrap">
+    <div style="display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between">
+      <div><h2>Watch Lifexpert at work</h2><p class="lede" style="margin-top:14px">Follow Lifexpert Pharmaceuticals on Instagram for new products, behind-the-scenes looks at our facility and updates from our team.</p></div>
+      <a class="btn or" href="https://www.instagram.com/lifexpert_pharma/" target="_blank" rel="noopener">Follow @lifexpert_pharma</a>
+    </div>
+    <div class="reels">
+      <div class="ig"><blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/reel/Danu_sMPXJv/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14">
+        <a class="igfb" href="https://www.instagram.com/reel/Danu_sMPXJv/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><b>Watch our reel on Instagram</b><span>A post shared by Lifexpert Pharmaceutical Pvt Ltd (@lifexpert_pharma)</span></a>
+      </blockquote></div>
+      <div class="ig"><blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/reel/DXQ5EDQj4DV/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14">
+        <a class="igfb" href="https://www.instagram.com/reel/DXQ5EDQj4DV/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><b>Watch our reel on Instagram</b><span>A post shared by Lifexpert Pharmaceutical Pvt Ltd (@lifexpert_pharma)</span></a>
+      </blockquote></div>
+      <div class="ig"><blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/reel/DWgBCJ6D2Ug/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14">
+        <a class="igfb" href="https://www.instagram.com/reel/DWgBCJ6D2Ug/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><b>Watch our reel on Instagram</b><span>A post shared by Lifexpert Pharmaceutical Pvt Ltd (@lifexpert_pharma)</span></a>
+      </blockquote></div>
+      <div class="ig"><blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/reel/DWbFqRuj_ql/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14">
+        <a class="igfb" href="https://www.instagram.com/reel/DWbFqRuj_ql/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><b>Watch our reel on Instagram</b><span>A post shared by Lifexpert Pharmaceutical Pvt Ltd (@lifexpert_pharma)</span></a>
+      </blockquote></div>
+    </div>
+  </div>
+</section>
+
+<section class="band quality" id="quality">
+  <div class="wrap">
+    <h2>Certified quality, from herb to pack</h2>
+    <p class="lede" style="margin-top:14px">We are an ISO 9001:2015 and WHO-GMP compliance certified company. Quality is our first priority at every step, from raw material to finished product.</p>
+    <div class="qrow">
+      <div><b>ISO 9001:2015</b><span>Certified quality management system</span></div>
+      <div><b>WHO-GMP</b><span>Compliance certified manufacturing practices</span></div>
+      <div><b>Tradition and science</b><span>Ayurvedic knowledge combined with modern research</span></div>
+      <div><b>Responsible sourcing</b><span>Committed to ethical and eco-friendly practice</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap split">
+    <div>
+      <h2>Get in touch</h2>
+      <p class="lede" style="margin-top:14px">For product enquiries, distribution or third party manufacturing, call, email or send the form and our team will reply.</p>
+      <div class="cinfo">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg><p><b>Manufacturing unit</b><span>Plot No. 25, HSIIDC Industrial Area, Kalka, Distt. Panchkula, Haryana 133302</span></p></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-6h6v6"/></svg><p><b>Corporate office</b><span>Plot No. 324, First Floor, Phase 2, Industrial Area, Panchkula 134113</span></p></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg><p><b>Phone</b><a href="tel:+917015446368">+91 70154 46368</a></p></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg><p><b>Email</b><a href="mailto:Lifexpertpharmaceuticals@gmail.com" style="overflow-wrap:anywhere">Lifexpertpharmaceuticals@gmail.com</a></p></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><p><b>Working hours</b><span>Monday to Saturday, 9:00 to 18:00</span></p></div>
+      </div>
+    </div>
+    <form id="enq" novalidate>
+      <h3>Send an enquiry</h3>
+      <div class="two">
+        <label for="f-name">Name *<input id="f-name" name="name" required autocomplete="name"></label>
+        <label for="f-phone">Phone *<input id="f-phone" name="phone" type="tel" required autocomplete="tel"></label>
+      </div>
+      <label for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email"></label>
+      <label for="f-type">I am interested in
+        <select id="f-type" name="type">
+          <option>Buying a product</option>
+          <option>Third party manufacturing</option>
+          <option>Distribution</option>
+          <option>Something else</option>
+        </select>
+      </label>
+      <label for="f-msg">Message<textarea id="f-msg" name="message" placeholder="Product name, quantity or what you would like to make"></textarea></label>
+      <button class="btn or" type="submit" style="justify-self:start">Send on WhatsApp</button>
+      <p class="ok" id="ok" role="status"></p>
+      <p class="note">Your enquiry opens in WhatsApp to +91 70154 46368, ready to send.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <div>
+      <img src="images/logo-light.png" alt="Lifexpert Pharmaceuticals Pvt. Ltd." width="600" height="140" style="width:220px;height:auto">
+      <p style="margin-top:10px">A WHO-GMP compliance and ISO 9001:2015 certified company, dedicated to quality as our first priority.</p>
+    </div>
+    <div><h3>Company</h3><ul><li><a href="#about">About us</a></li><li><a href="#manufacturing">Manufacturing</a></li><li><a href="#quality">Quality</a></li><li><a href="#contact">Contact us</a></li></ul></div>
+    <div><h3>Products</h3><ul id="fcats"></ul></div>
+    <div><h3>Contact</h3><ul><li><a href="https://www.instagram.com/lifexpert_pharma/" target="_blank" rel="noopener">Instagram</a></li><li><a href="tel:+917015446368">+91 70154 46368</a></li><li><a href="mailto:Lifexpertpharmaceuticals@gmail.com" style="overflow-wrap:anywhere">Lifexpertpharmaceuticals@gmail.com</a></li><li>Kalka, Distt. Panchkula, Haryana</li></ul></div>
+  </div>
+  <div class="wrap legal">
+    <span>© 2026 Lifexpert Pharmaceuticals Pvt. Ltd. All rights reserved.</span>
+    <details><summary>Privacy policy</summary><p style="margin-top:8px;max-width:60ch">We collect basic information such as name, contact details and address to process orders and provide services. We do not sell or share your personal data with third parties except for logistics, payment processing or legal requirements. We take appropriate measures to keep your information secure, and our website may use cookies to improve your experience. You can contact us at any time to update or delete your data. By using our website, you agree to this policy.</p></details>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/917015446368" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.3Z"/></svg>WhatsApp us</a>
+
+<dialog id="dlg" aria-labelledby="d-title">
+  <div class="dlg" style="position:relative">
+    <div class="pack" id="d-pack"></div>
+    <div class="in">
+      <span class="tag" id="d-cat"></span>
+      <h2 id="d-title" style="font-size:26px"></h2>
+      <p id="d-full" style="color:var(--mute);font-size:13px"></p>
+      <p id="d-desc"></p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">
+        <a class="btn or" id="d-ask" href="#contact">Enquire about this product</a>
+      </div>
+    </div>
+    <button class="x" id="d-x" aria-label="Close">×</button>
+  </div>
+</dialog>
+
+<script async src="https://www.instagram.com/embed.js"></script>
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script>
+{
+const CATS={liver:["Liver & digestion","#e9f4e3"],imm:["Immunity & energy","#fff0e0"],brain:["Brain & stress","#ecebf7"],women:["Women's health","#fbe8ee"],joint:["Joint & pain care","#f6ecdf"],nutri:["Nutrition & protein","#fff4da"],heart:["Heart & metabolic","#fde6e2"],skin:["Skin & hair","#e5f3f1"],oral:["Oral & personal care","#e6f0fb"]};
+// [slug, short name, full catalogue name, category, pack form, description]
+const P=[
+["xprelax-syrup-200ml-memory-focus-immunity-booster-tonic","XPRELAX Syrup","XPRELAX Syrup 200ml – Memory, Focus & Immunity Booster Tonic","brain","syrup","An Ayurvedic health tonic with Brahmi, Ashwagandha, Jatamansi and Shankhpushpi to support memory, concentration, mental alertness and overall wellness. For students, professionals and anyone seeking daily brain and wellness support."],
+["mindlife-syrup-ayurvedic-memory-brain-power-booster-200ml","MINDLIFE Syrup","MINDLIFE Syrup: Ayurvedic Memory & Brain Power Booster 200ml","brain","syrup","A herbal brain tonic made with Brahmi, Shankhpushpi, Ashwagandha, Jatamansi and other herbs to support cognitive health, memory, concentration and mental performance."],
+["ashwagandha-350mg-capsules-30-ct","Ashwagandha 350mg Capsules","Ashwagandha 350mg Capsules (30 Ct)","brain","capsule","A herbal supplement with Ashwagandha extract, a well-known adaptogen in Ayurveda. Helps the body manage stress and supports mental calmness, energy, stamina, focus and sleep quality."],
+["xportho-ortho-oil-joint-muscle-pain-relief-60ml","XPORTHO Ortho Oil","XPORTHO Ortho Oil – Joint & Muscle Pain Relief (60ml)","joint","oil","An Ayurvedic massage oil with Shallaki, Nirgundi, Sunthi, Methi and Devadaru to support joint comfort, muscle relaxation, flexibility and mobility."],
+["rapidrelief-ayurvedic-roll-on-oil-for-joint-muscle-pains","RapidRelief Roll-On Oil","RapidRelief Ayurvedic Roll-On Oil For Joint & Muscle Pains","joint","rollon","A herbal roll-on for targeted relief from joint discomfort, muscle stiffness, backache and everyday body fatigue. The applicator allows direct, mess-free application."],
+["bass-oil-daily-body-wellness-massage-oil","BASS Oil","BASS Oil Daily Body Wellness Massage Oil","joint","oil","A herbal wellness oil for daily massage. Its lightweight, non-greasy formula absorbs quickly to help ease muscle fatigue, stiffness and everyday body discomfort while moisturising the skin."],
+["elaichi-joint-flex-collagen-glucosamine-sachet-10g","Elaichi Joint Flex","Elaichi Joint Flex: Collagen & Glucosamine Sachet (10g)","joint","sachet","A cardamom-flavoured sachet with Collagen, Glucosamine and joint-supporting nutrients to help maintain healthy joints, cartilage and connective tissue, and support flexibility and mobility."],
+["xperzyme-syrup","Xperzyme Syrup","Xperzyme Syrup – Fungal Diastase & Papain with B-Complex","liver","syrup","A digestive enzyme and B-complex syrup that aids digestion and nutrient absorption, and helps reduce digestive discomfort, bloating and gas."],
+["xperliv-forte","XPERLIV-FORTE Suspension","XPERLIV-FORTE Suspension – A Sugar Free Liver Care Supplement","liver","syrup","A sugar-free liver care suspension combining Silymarin, L-Ornithine L-Aspartate and Tricholine Citrate with B-complex vitamins to support healthy liver function and metabolic wellness."],
+["xpercid-ayurvedic-stomach-ulcer-syrup-for-constipation-200ml","XPERCID Syrup","XPERCID Ayurvedic Stomach Syrup 200ml","liver","syrup","An Ayurvedic digestive syrup with Zeera, Saunf, Ajwain, Pudina, Amla and other natural ingredients to support healthy digestion and gastrointestinal comfort."],
+["liv-a-ayurvedic-liver-tonic-syrup-for-body-detox-200ml","Liv-A Syrup","Liv-A Ayurvedic Liver Tonic Syrup for Body Detox (200ml)","liver","syrup","An Ayurvedic liver syrup with Kalmegh, Bhumiamla, Punarnava, Bhringraj and Amla to support healthy liver function, digestion and metabolic wellness."],
+["lifexpert-liv-ds-liver-tonic-enzyme-syrup-200ml","LIV-DS Syrup","Lifexpert LIV-DS Liver Tonic & Enzyme Syrup (200ml)","liver","syrup","An Ayurvedic liver syrup with Kalmegh, Chirayata, Bhumiamla, Punarnava and Bhringraj to support healthy liver function and natural detoxification."],
+["daily-health-prebiotic-probiotic-zinc-sulphate-gut-restore","Gut Restore","Daily Health Prebiotic Probiotic & Zinc Sulphate Gut Restore","liver","capsule","A synbiotic formula combining prebiotics, probiotics and Zinc Sulphate to support digestive health, a healthy gut microbiome and immune function."],
+["ayurvedic-solution-for-hemorrhoid-pain-swelling","Ayurvedic Anorectal Care","Ayurvedic Solution for Hemorrhoid Pain & Swelling","liver","capsule","An Ayurvedic formulation with traditional herbs to support anorectal wellness, digestive balance and bowel comfort."],
+["aura-ayurveda-amla-giloy-aloevera-500ml","Aura Amla Giloy Aloe Vera","Aura Ayurveda Amla Giloy AloeVera – 500ml","imm","juice","A herbal wellness tonic of Amla, Giloy and Aloe Vera to support immunity, digestion and the body's natural detoxification."],
+["xperlate-herbal-syrup-blends-giloy-tulsi-papita-to-cure-fevers","Xperlate Syrup","Xperlate Herbal Syrup with Giloy, Tulsi and Papita","imm","syrup","An Ayurvedic syrup with Giloy, Papaya, Tulsi, Neem, Aloe Vera and other herbs to support the body's natural defences and wellness during seasonal changes."],
+["xpercee-vitamin-c-zinc-and-d3-syrup-immunity-booster-200ml","XPERCEE Syrup","XPERCEE Vitamin C, Zinc, and D3 Syrup Immunity Booster 200ml","imm","syrup","A nutritional syrup with Vitamin C, Zinc and Vitamin D3 to support immunity, overall health and daily wellness."],
+["himalayan-shilajit-drops-ayurvedic-wellness-formula","Himalayan Shilajit Drops","Himalayan Shilajit Drops Ayurvedic Wellness Formula","imm","drops","Drops of purified Himalayan Shilajit extract, rich in naturally occurring fulvic acid and minerals, to support daily energy, stamina and vitality."],
+["life-active-glucose-c-re-energise-with-dashing-energy-powder","Life-Active Glucose-C Orange","Life-Active Glucose-C Re-Energise With Dashing Energy Powder","imm","powder","A fast-acting orange energy drink mix with Dextrose, Vitamin C and Zinc to replenish energy, support hydration and reduce fatigue during demanding activity."],
+["life-active-glucose-c-mango-flavour-with-zinc-vitamin-105g","Life-Active Glucose-C Mango","Life-Active Glucose-C Mango Flavour with Zinc & Vitamin 105g","imm","powder","A mango-flavoured energy supplement with Dextrose, Vitamin C and Zinc to replenish energy, support hydration and promote vitality."],
+["xperlyco-syrup","XPERLYCO Syrup","XPERLYCO Lycopene with Multivitamins and Multiminerals Syrup","nutri","syrup","A health supplement with Lycopene, vitamins and minerals. Lycopene is an antioxidant that helps protect cells from oxidative stress, while multivitamins and minerals support immunity and energy metabolism."],
+["multix","Multix Syrup","Multix Syrup – Multivitamin, Multimineral & Antioxidants","nutri","syrup","A multivitamin, multimineral and antioxidant syrup with Lysine to help bridge nutritional gaps, support energy metabolism and immune function."],
+["mango-flavored-multivitamin-mineral-pediatric-drops-30ml","Pediatric Multivitamin Drops","Mango Flavored Multivitamin & Mineral Pediatric Drops 30ml","nutri","drops","Mango-flavoured vitamin and mineral drops for infants and young children, to support immunity, bone strength, brain development and healthy growth."],
+["smartgrow-kids-choco-protein-dha","SmartGrow Kids Choco","SmartGrow Kids Choco Protein + DHA","nutri","tub","A chocolate protein supplement for children with DHA (Omega-3) to support healthy growth, brain development and daily nutrition."],
+["family-safe-nutri-choco-protein-powder","Nutri-Choco Protein","Family-Safe Nutri-Choco Protein Powder","nutri","tub","A chocolate protein powder with vitamins, minerals and DHA to support muscle strength, energy, immunity and daily nutrition for the whole family."],
+["sugar-free-vanilla-protein-powder-with-multivitamins-500g","Sugar-Free Vanilla Protein","Sugar-Free Vanilla Protein Powder with Multivitamins 500g","nutri","tub","A vanilla protein powder with vitamins and minerals and no added sugar, to support muscle strength, energy and an active lifestyle."],
+["lifepro-protein-chocolate-flavour-with-vitamins-dha-200gm","LIFEPRO Protein Chocolate","LIFEPRO Protein Chocolate Flavour with Vitamins & DHA 200gm","nutri","tub","A chocolate protein powder with vitamins, minerals and DHA to support daily protein needs, muscle recovery and energy."],
+["lifepro-protein-kesar-badam-flavour-vitamins-multiminerals","LIFEPRO Protein Kesar","LIFEPRO Protein Kesar Badam Flavour Vitamins & Multiminerals","nutri","tub","A kesar-flavoured protein powder with vitamins, minerals and DHA to support muscle strength, healthy growth, immunity and daily vitality."],
+["l-arginine-dha-proanthocyanidin-folic-acid","L-Arginine & DHA Capsules","L-Arginine, DHA, Proanthocyanidin & Folic Acid","heart","capsule","A nutraceutical with L-Arginine, DHA, Proanthocyanidin and Folic Acid to support cardiovascular health, blood circulation, brain function and antioxidant defence."],
+["nutrablend-q10-energy-heart-support-capsules","Lycopene Multivitamin DHA Capsules","Lycopene, Multivitamin With DHA, L-Arginine, Green Tea Extract","heart","capsule","A nutritional capsule with Lycopene, DHA, vitamins and minerals to help bridge nutritional gaps and support energy and daily wellness."],
+["neuromega-b-complex-alpha-lipoic-acid-nerve-health-capsule","Alpha Lipoic Acid & B-Complex","Alpha Lipoic Acid, Thiamine HCL, Pyridoxine HCL & Folic Acid Capsules","heart","capsule","Alpha Lipoic Acid with B-vitamins to support nerve health, energy metabolism and antioxidant protection."],
+["diabper-syrup-ayurvedic-medicine-for-normal-blood-sugar","DIABPER Syrup","DIABPER Syrup: Ayurvedic Medicine For Normal Blood Sugar","heart","syrup","An Ayurvedic formulation with Neem, Karela, Jamun, Gudmaar, Vijaysaar and other herbs traditionally used to support metabolic health and healthy blood sugar as part of a balanced lifestyle."],
+["pushp-leuca-syrup-ayurvedic-tonic-for-women","Pushp Leuca Syrup","Pushp Leuca Syrup: Ayurvedic Tonic for Women","women","syrup","An Ayurvedic formulation with Ashoka, Shatavari, Lodhra, Nagkesar and Giloy to support feminine wellness, reproductive health and hormonal balance."],
+["lifexpert-lifeutri-ayurvedic-uterine-tonic-200ml","LIFEUTRI Syrup","LifeXpert LIFEUTRI Ayurvedic Uterine Tonic 200ml","women","syrup","An Ayurvedic tonic with Ashoka, Shatavari, Lodhra, Nagkesar and Arjuna to support women's reproductive wellness, hormonal balance and vitality."],
+["urilife-capsule-complete-care-for-women-net-qty-30","URILIFE Capsule","URILIFE Capsule – Complete Care For Women (Net Qty 30)","women","capsule","An Ayurvedic blend of Giloy, Punarnava, Gokshura, Pashan Bhed and Shilajeet to support urinary tract health, kidney wellness and urinary comfort."],
+["vitamin-c-face-serum-30ml-ayurvedic-bright-skin","Vitamin C Face Serum","Vitamin C Face Serum (30ml) | Ayurvedic Bright Skin","skin","drops","A lightweight serum with Vitamin C, Niacinamide, Hyaluronic Acid and antioxidants to help brighten skin, improve texture and reduce the look of dullness."],
+["vitamin-c-hyaluronic-acid-face-wash-all-skin-types","Vitamin C & Hyaluronic Face Wash","Vitamin C & Hyaluronic Acid Face Wash – All Skin Types","skin","tube","A gentle, soap-free daily cleanser with Vitamin C and Hyaluronic Acid that removes dirt and excess oil while helping keep skin's natural moisture."],
+["ayurvedic-bhringraj-hair-oil-for-natural-growth","Bhringraj Hair Oil","Ayurvedic Bhringraj Hair Oil for Natural Growth","skin","oil","A traditional herbal hair oil with Bhringraj and other Ayurvedic herbs to nourish the scalp, strengthen roots and support healthy hair growth."],
+["rose-glycerine-with-rose-extract-and-glycerine","Rose Glycerine","Rose Glycerine with Rose Extract and Glycerine","skin","oil","A light, non-greasy moisturiser with rose extract and pure glycerine that hydrates the skin and keeps it soft and smooth, for everyday face and body care."],
+["ketoconazole-2-skin-care-medicated-soap","Ketoconazole 2% Soap","Ketoconazole 2% Skin Care Medicated Soap","skin","soap","A medicated cleansing bar with Ketoconazole 2% w/w that removes dirt, excess oil and impurities without leaving skin overly dry."],
+["dant-xpert-herbal-toothpaste-for-cavity-gums","DANT XPERT Toothpaste","DANT XPERT Herbal Toothpaste for Cavity & Gums","oral","tube","A herbal toothpaste for everyday care of teeth and gums."],
+["herbal-toothpaste-for-sensitive-teeth","Sensitive Herbal Toothpaste","Herbal toothpaste for sensitive teeth","oral","tube","A herbal toothpaste for sensitive teeth that gently cleans, helps protect enamel and supports healthy gums."],
+["royal-flora-rose-softening-handwash-for-oil-grease-removal","Royal Flora Rose Handwash","Royal Flora Rose Softening Handwash For Oil & Grease Removal","oral","pump","A gentle handwash with Rose and Aloe Vera that removes dirt and everyday germs while keeping hands soft, with a fresh floral fragrance."]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const C1={liver:"#3f9a2d",imm:"#f5821f",brain:"#6a5acd",women:"#c2416b",joint:"#a35a1f",nutri:"#d99a00",heart:"#c43b2f",skin:"#1f8f84",oral:"#2c6fbf"};
+function art(form,cat){
+  const c=C1[cat],d="#0f3d2a";
+  const lab=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="#fff"/><rect x="${x}" y="${y}" width="${w}" height="${h*.22}" fill="${c}"/><rect x="${x+w*.15}" y="${y+h*.42}" width="${w*.6}" height="${h*.1}" rx="2" fill="${d}"/><rect x="${x+w*.15}" y="${y+h*.62}" width="${w*.45}" height="${h*.07}" rx="2" fill="#a9b5ad"/>`;
+  const sh=`<ellipse cx="50" cy="93" rx="30" ry="4" fill="#000" opacity=".12"/>`;
+  const f={
+   syrup:`${sh}<rect x="40" y="8" width="20" height="12" rx="2" fill="${c}"/><path d="M42 20h16v6c10 3 12 9 12 14v48c0 2-1 3-3 3H33c-2 0-3-1-3-3V40c0-5 2-11 12-14Z" fill="#9a4a0c"/>${lab(32,46,36,34)}<rect x="34" y="30" width="3" height="56" rx="1.5" fill="#fff" opacity=".25"/>`,
+   oil:`${sh}<rect x="43" y="10" width="14" height="14" rx="2" fill="${d}"/><path d="M40 24h20v6c6 2 8 6 8 10v48c0 2-1 3-3 3H35c-2 0-3-1-3-3V40c0-4 2-8 8-10Z" fill="#d9a441"/>${lab(34,46,32,32)}<rect x="36" y="34" width="3" height="52" rx="1.5" fill="#fff" opacity=".35"/>`,
+   rollon:`${sh}<rect x="40" y="10" width="20" height="26" rx="6" fill="${d}"/><rect x="38" y="36" width="24" height="54" rx="5" fill="#e2b25a"/>${lab(40,50,20,30)}`,
+   capsule:`${sh}<rect x="30" y="14" width="40" height="12" rx="3" fill="${d}"/><rect x="28" y="24" width="44" height="66" rx="8" fill="#f4f6f4" stroke="#d5ddd7"/>${lab(30,40,40,36)}`,
+   drops:`${sh}<rect x="44" y="6" width="12" height="18" rx="6" fill="${d}"/><rect x="41" y="22" width="18" height="8" rx="2" fill="#222"/><rect x="36" y="30" width="28" height="60" rx="5" fill="#6b300b"/>${lab(37,46,26,30)}`,
+   tub:`${sh}<rect x="20" y="20" width="60" height="12" rx="3" fill="${d}"/><rect x="22" y="30" width="56" height="60" rx="6" fill="#fafbfa" stroke="#d5ddd7"/><rect x="22" y="42" width="56" height="34" fill="${c}"/><rect x="30" y="50" width="30" height="7" rx="2" fill="#fff"/><rect x="30" y="62" width="40" height="4" rx="2" fill="#fff" opacity=".8"/>`,
+   powder:`${sh}<path d="M28 20h44l-4 70H32Z" fill="${c}"/><rect x="28" y="14" width="44" height="8" rx="2" fill="${d}"/><rect x="34" y="40" width="32" height="24" rx="3" fill="#fff"/><rect x="38" y="46" width="22" height="5" rx="2" fill="${d}"/><rect x="38" y="55" width="16" height="4" rx="2" fill="#a9b5ad"/>`,
+   sachet:`${sh}<path d="M30 14h40v74l-4-3-4 3-4-3-4 3-4-3-4 3-4-3-4 3-4-3Z" fill="${c}"/><rect x="30" y="14" width="40" height="6" fill="${d}"/><rect x="35" y="38" width="30" height="22" rx="3" fill="#fff"/><rect x="39" y="44" width="20" height="5" rx="2" fill="${d}"/>`,
+   juice:`${sh}<rect x="42" y="6" width="16" height="10" rx="2" fill="${d}"/><path d="M44 16h12v8c8 2 10 6 10 10v54c0 2-1 3-3 3H37c-2 0-3-1-3-3V34c0-4 2-8 10-10Z" fill="#7fb04a"/>${lab(36,44,28,34)}`,
+   tube:`${sh}<g transform="rotate(-10 50 50)"><path d="M22 36h52l-4 26H26Z" fill="#fafbfa" stroke="#d5ddd7"/><rect x="74" y="42" width="10" height="14" rx="2" fill="${d}"/><rect x="30" y="42" width="28" height="5" rx="2" fill="${c}"/><rect x="30" y="51" width="20" height="4" rx="2" fill="#a9b5ad"/></g>`,
+   soap:`${sh}<rect x="18" y="44" width="64" height="40" rx="8" fill="${c}"/><rect x="18" y="44" width="64" height="10" rx="5" fill="#fff" opacity=".2"/><rect x="30" y="58" width="40" height="14" rx="3" fill="#fff"/><rect x="34" y="62" width="24" height="5" rx="2" fill="${d}"/>`,
+   pump:`${sh}<rect x="44" y="6" width="22" height="6" rx="2" fill="${d}"/><rect x="47" y="10" width="6" height="14" fill="${d}"/><rect x="40" y="22" width="20" height="8" rx="2" fill="${d}"/><rect x="32" y="30" width="36" height="60" rx="8" fill="#f2b8c6"/>${lab(36,46,28,30)}`
+  };
+  return `<svg viewBox="0 0 100 100" aria-hidden="true">${f[form]||f.capsule}</svg>`;
+}
+const IMG={};
+const pack=p=>`<div class="pack" style="--tint:${CATS[p[3]][1]}">${art(p[4],p[3])}<img src="${esc(IMG[p[0]]||"images/"+p[0]+".webp")}" alt="${esc(p[1])}" loading="lazy" onerror="this.remove()"></div>`;
+// product-type categories, grouped like a pharma catalogue menu
+const GROUPS=[
+ ["Pharma",[["tab","Tablets"],["cap","Capsules & softgels"],["oint","Ointments"],["syr","Syrups, dry syrups & suspensions"],["een","Eye, ear & nasal drops & sprays"]]],
+ ["Ayurvedic",[["a-cap","Capsules & tablets"],["a-syr","Syrups & juices"],["a-roll","Roll-ons"],["a-drop","Drops"],["a-oil","Oil, serum, balm & lotion"],["a-cream","Creams & ointments"],["a-pow","Powder, kadha & sachets"],["paste","Toothpaste"]]],
+ ["Nutraceuticals",[["n-syr","Syrups & suspensions"],["n-cap","Capsules & softgels"],["n-drop","Drops"],["prot","Protein powders"],["sach","Supplements & sachets"]]],
+ ["Derma & personal care",[["d-cream","Creams & gel"],["lotion","Lotion"],["serum","Skin serum"],["soap","Soap, shampoo & face wash"]]]
+];
+const FCAT={};for(const[g,l]of GROUPS)for(const[k,v]of l)FCAT[k]=[v,g];
+const PCAT={"xprelax-syrup-200ml-memory-focus-immunity-booster-tonic":"a-syr","mindlife-syrup-ayurvedic-memory-brain-power-booster-200ml":"a-syr","xpercid-ayurvedic-stomach-ulcer-syrup-for-constipation-200ml":"a-syr","liv-a-ayurvedic-liver-tonic-syrup-for-body-detox-200ml":"a-syr","lifexpert-liv-ds-liver-tonic-enzyme-syrup-200ml":"a-syr","xperlate-herbal-syrup-blends-giloy-tulsi-papita-to-cure-fevers":"a-syr","diabper-syrup-ayurvedic-medicine-for-normal-blood-sugar":"a-syr","pushp-leuca-syrup-ayurvedic-tonic-for-women":"a-syr","lifexpert-lifeutri-ayurvedic-uterine-tonic-200ml":"a-syr","aura-ayurveda-amla-giloy-aloevera-500ml":"a-syr","ashwagandha-350mg-capsules-30-ct":"a-cap","urilife-capsule-complete-care-for-women-net-qty-30":"a-cap","ayurvedic-solution-for-hemorrhoid-pain-swelling":"a-cap","xportho-ortho-oil-joint-muscle-pain-relief-60ml":"a-oil","bass-oil-daily-body-wellness-massage-oil":"a-oil","ayurvedic-bhringraj-hair-oil-for-natural-growth":"a-oil","rapidrelief-ayurvedic-roll-on-oil-for-joint-muscle-pains":"a-roll","himalayan-shilajit-drops-ayurvedic-wellness-formula":"a-drop","dant-xpert-herbal-toothpaste-for-cavity-gums":"paste","herbal-toothpaste-for-sensitive-teeth":"paste","xperzyme-syrup":"n-syr","xperliv-forte":"n-syr","xpercee-vitamin-c-zinc-and-d3-syrup-immunity-booster-200ml":"n-syr","xperlyco-syrup":"n-syr","multix":"n-syr","mango-flavored-multivitamin-mineral-pediatric-drops-30ml":"n-drop","daily-health-prebiotic-probiotic-zinc-sulphate-gut-restore":"n-cap","l-arginine-dha-proanthocyanidin-folic-acid":"n-cap","nutrablend-q10-energy-heart-support-capsules":"n-cap","neuromega-b-complex-alpha-lipoic-acid-nerve-health-capsule":"n-cap","smartgrow-kids-choco-protein-dha":"prot","family-safe-nutri-choco-protein-powder":"prot","sugar-free-vanilla-protein-powder-with-multivitamins-500g":"prot","lifepro-protein-chocolate-flavour-with-vitamins-dha-200gm":"prot","lifepro-protein-kesar-badam-flavour-vitamins-multiminerals":"prot","elaichi-joint-flex-collagen-glucosamine-sachet-10g":"sach","life-active-glucose-c-re-energise-with-dashing-energy-powder":"sach","life-active-glucose-c-mango-flavour-with-zinc-vitamin-105g":"sach","vitamin-c-face-serum-30ml-ayurvedic-bright-skin":"serum","vitamin-c-hyaluronic-acid-face-wash-all-skin-types":"soap","ketoconazole-2-skin-care-medicated-soap":"soap","royal-flora-rose-softening-handwash-for-oil-grease-removal":"soap","rose-glycerine-with-rose-extract-and-glycerine":"lotion"};
+const FONE={syrup:"Syrup",juice:"Juice",capsule:"Capsules",oil:"Oil",rollon:"Roll-on",drops:"Drops",tub:"Powder",powder:"Powder",sachet:"Sachet",tube:"Tube",soap:"Soap",pump:"Handwash"};
+// key ingredients and pack sizes as stated on lifexpharma.com product pages; blank where the site does not state them
+const COMP={
+"xprelax-syrup-200ml-memory-focus-immunity-booster-tonic":["Brahmi, Ashwagandha, Jatamansi, Shankhpushpi","200 ml"],
+"mindlife-syrup-ayurvedic-memory-brain-power-booster-200ml":["Brahmi, Shankhpushpi, Ashwagandha, Jatamansi","200 ml"],
+"ashwagandha-350mg-capsules-30-ct":["Ashwagandha extract 350 mg","30 capsules"],
+"xportho-ortho-oil-joint-muscle-pain-relief-60ml":["Shallaki, Nirgundi, Sunthi, Methi, Devadaru","60 ml"],
+"elaichi-joint-flex-collagen-glucosamine-sachet-10g":["Collagen, Glucosamine","10 g sachet"],
+"xperzyme-syrup":["Fungal Diastase (1:1200) 50 mg, Pepsin (1:3000) 10 mg per 5 ml, B-complex",""],
+"xperliv-forte":["Silymarin, L-Ornithine L-Aspartate, Tricholine Citrate, B-complex",""],
+"xpercid-ayurvedic-stomach-ulcer-syrup-for-constipation-200ml":["Zeera, Saunf, Ajwain, Pudina, Amla","200 ml"],
+"liv-a-ayurvedic-liver-tonic-syrup-for-body-detox-200ml":["Kalmegh, Bhumiamla, Punarnava, Bhringraj, Amla","200 ml"],
+"lifexpert-liv-ds-liver-tonic-enzyme-syrup-200ml":["Kalmegh, Chirayata, Bhumiamla, Punarnava, Bhringraj","200 ml"],
+"daily-health-prebiotic-probiotic-zinc-sulphate-gut-restore":["Prebiotics, Probiotics, Zinc Sulphate",""],
+"aura-ayurveda-amla-giloy-aloevera-500ml":["Amla, Giloy, Aloe Vera","500 ml"],
+"xperlate-herbal-syrup-blends-giloy-tulsi-papita-to-cure-fevers":["Giloy, Papaya, Tulsi, Neem, Aloe Vera",""],
+"xpercee-vitamin-c-zinc-and-d3-syrup-immunity-booster-200ml":["Vitamin C, Zinc, Vitamin D3","200 ml"],
+"himalayan-shilajit-drops-ayurvedic-wellness-formula":["Purified Himalayan Shilajit extract",""],
+"life-active-glucose-c-re-energise-with-dashing-energy-powder":["Dextrose, Vitamin C, Zinc (orange)",""],
+"life-active-glucose-c-mango-flavour-with-zinc-vitamin-105g":["Dextrose, Vitamin C, Zinc (mango)","105 g"],
+"xperlyco-syrup":["Lycopene, multivitamins, multiminerals",""],
+"multix":["Multivitamins, multiminerals, antioxidants, Lysine",""],
+"mango-flavored-multivitamin-mineral-pediatric-drops-30ml":["Multivitamins and minerals (mango)","30 ml"],
+"smartgrow-kids-choco-protein-dha":["Protein, DHA (chocolate)",""],
+"family-safe-nutri-choco-protein-powder":["Protein, vitamins, minerals, DHA (chocolate)",""],
+"sugar-free-vanilla-protein-powder-with-multivitamins-500g":["Protein, vitamins, minerals, no added sugar (vanilla)","500 g"],
+"lifepro-protein-chocolate-flavour-with-vitamins-dha-200gm":["Protein, vitamins, minerals, DHA (chocolate)","200 g"],
+"lifepro-protein-kesar-badam-flavour-vitamins-multiminerals":["Protein, vitamins, minerals, DHA (kesar)",""],
+"l-arginine-dha-proanthocyanidin-folic-acid":["L-Arginine, DHA, Proanthocyanidin, Folic Acid",""],
+"nutrablend-q10-energy-heart-support-capsules":["Lycopene, multivitamin, DHA, L-Arginine, Green Tea Extract",""],
+"neuromega-b-complex-alpha-lipoic-acid-nerve-health-capsule":["Alpha Lipoic Acid, Thiamine HCl, Pyridoxine HCl, Folic Acid",""],
+"diabper-syrup-ayurvedic-medicine-for-normal-blood-sugar":["Neem, Karela, Jamun, Gudmaar, Vijaysaar",""],
+"pushp-leuca-syrup-ayurvedic-tonic-for-women":["Ashoka, Shatavari, Lodhra, Nagkesar, Giloy",""],
+"lifexpert-lifeutri-ayurvedic-uterine-tonic-200ml":["Ashoka, Shatavari, Lodhra, Nagkesar, Arjuna","200 ml"],
+"urilife-capsule-complete-care-for-women-net-qty-30":["Giloy, Punarnava, Gokshura, Pashan Bhed, Shilajeet","30 capsules"],
+"vitamin-c-face-serum-30ml-ayurvedic-bright-skin":["Vitamin C, Niacinamide, Hyaluronic Acid","30 ml"],
+"vitamin-c-hyaluronic-acid-face-wash-all-skin-types":["Vitamin C, Hyaluronic Acid",""],
+"ayurvedic-bhringraj-hair-oil-for-natural-growth":["Bhringraj and Ayurvedic herbs",""],
+"rose-glycerine-with-rose-extract-and-glycerine":["Rose extract, Glycerine",""],
+"ketoconazole-2-skin-care-medicated-soap":["Ketoconazole 2% w/w, soap base",""],
+"royal-flora-rose-softening-handwash-for-oil-grease-removal":["Rose, Aloe Vera",""]
+};
+const grid=document.getElementById("grid"),q=document.getElementById("q"),cats=document.getElementById("cats"),count=document.getElementById("count");
+let cur="all",curF="all",view="grid";
+const fsel=document.getElementById("fsel"),cnt=k=>P.filter(p=>PCAT[p[0]]===k).length;
+fsel.innerHTML=`<option value="all">All categories (${P.length})</option>`+GROUPS.map(([g,l])=>`<optgroup label="${esc(g)}">${l.map(([k,v])=>`<option value="${k}">${esc(g+": "+v)} (${cnt(k)})</option>`).join("")}</optgroup>`).join("");
+const links=l=>`<ul>${l.map(([k,v])=>`<li><a href="#products" data-fk="${k}">${esc(v)}<small>${cnt(k)||"Enquire"}</small></a></li>`).join("")}</ul>`;
+document.getElementById("mmp").innerHTML=GROUPS.map(([g,l])=>`<div><h4>${esc(g)}</h4>${links(l)}</div>`).join("");
+document.getElementById("cgrid").innerHTML=GROUPS.map(([g,l])=>`<div class="cg"><h3><i></i>${esc(g)}</h3>${links(l)}</div>`).join("");
+const mmb=document.getElementById("mmb"),mmp=document.getElementById("mmp");
+function mmSet(o){mmp.hidden=!o;mmb.setAttribute("aria-expanded",o)}
+mmb.addEventListener("click",e=>{e.stopPropagation();mmSet(mmp.hidden)});
+document.addEventListener("click",e=>{if(!e.target.closest("#mm"))mmSet(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")mmSet(false)});
+function setF(k){curF=k;fsel.value=k;if(k!=="all"){cur="all";for(const b of cats.children)b.setAttribute("aria-pressed",b.dataset.c==="all")}render()}
+fsel.addEventListener("change",()=>setF(fsel.value));
+document.addEventListener("click",e=>{const a=e.target.closest("[data-fk]");if(!a)return;mmSet(false);setF(a.dataset.fk)});
+const vg=document.getElementById("v-grid"),vl=document.getElementById("v-list");
+function setView(v){view=v;vg.setAttribute("aria-pressed",v==="grid");vl.setAttribute("aria-pressed",v==="list");try{localStorage.setItem("lx-view",v)}catch(_){}render()}
+vg.addEventListener("click",()=>setView("grid"));vl.addEventListener("click",()=>setView("list"));
+try{const sv=localStorage.getItem("lx-view");if(sv==="list"){view="list";vg.setAttribute("aria-pressed","false");vl.setAttribute("aria-pressed","true")}}catch(_){}
+cats.innerHTML=[["all","All products"],...Object.entries(CATS).map(([k,v])=>[k,v[0]])].map(([k,v])=>`<button class="chip" data-c="${k}" aria-pressed="${k==="all"}">${esc(v)}</button>`).join("");
+document.getElementById("fcats").innerHTML=Object.entries(CATS).slice(0,6).map(([k,v])=>`<li><a href="#products" data-fc="${k}">${esc(v[0])}</a></li>`).join("");
+function render(){
+  const t=q.value.trim().toLowerCase();
+  const list=P.map((p,i)=>[p,i]).filter(([p])=>(cur==="all"||p[3]===cur)&&(curF==="all"||PCAT[p[0]]===curF)&&(!t||(p[1]+" "+p[2]+" "+p[5]+" "+(COMP[p[0]]||[""])[0]).toLowerCase().includes(t)));
+  count.textContent=list.length+(list.length===1?" product":" products");
+  grid.className=view==="list"?"tbl":"grid";
+  if(view==="list"&&list.length){grid.innerHTML=`<table><thead><tr><th>Sr</th><th>Image</th><th>Name</th><th>Key ingredients</th><th>Pack</th><th>Category</th></tr></thead><tbody>${list.map(([p,i],n)=>{const c=COMP[p[0]]||["",""];return `<tr><td class="sr">${n+1}</td><td class="im">${pack(p)}</td><td class="nm"><button class="card-l" data-i="${i}">${esc(p[1])}</button></td><td class="cp">${esc(c[0])}</td><td class="pk">${esc(c[1])}</td><td class="fm">${esc(FCAT[PCAT[p[0]]][0])}</td></tr>`}).join("")}</tbody></table>`}
+  else grid.innerHTML=list.length?list.map(([p,i])=>`<button class="card" data-i="${i}">${pack(p)}<span class="body"><span class="tag">${esc(FCAT[PCAT[p[0]]][1]+" · "+FCAT[PCAT[p[0]]][0])}</span><h3>${esc(p[1])}</h3><p>${esc(p[5])}</p></span></button>`).join(""):"";
+  if(!list.length)grid.insertAdjacentHTML("afterend","");
+  document.getElementById("emp")?.remove();
+  if(!list.length)grid.insertAdjacentHTML("afterend",`<div class="empty" id="emp">${curF!=="all"&&!q.value.trim()?esc(FCAT[curF][1]+": "+FCAT[curF][0])+" are available for third party manufacturing. Our product list for this range is being updated":"No products match"+(q.value.trim()?" “"+esc(q.value)+"”":" these filters")}. Try another word, or <a href="#contact">ask us</a>: we may make it for you.</div>`);
+}
+function setCat(c){cur=c;for(const b of cats.children)b.setAttribute("aria-pressed",b.dataset.c===c);render()}
+cats.addEventListener("click",e=>{const b=e.target.closest(".chip");if(b)setCat(b.dataset.c)});
+document.getElementById("fcats").addEventListener("click",e=>{const a=e.target.closest("[data-fc]");if(a)setCat(a.dataset.fc)});
+q.addEventListener("input",render);
+const dlg=document.getElementById("dlg");
+grid.addEventListener("click",e=>{const b=e.target.closest(".card,.card-l");if(b)openP(+b.dataset.i)});
+function openP(ix){
+  const p=P[ix];
+  document.getElementById("d-pack").outerHTML=pack(p).replace('class="pack"','class="pack" id="d-pack"');
+  document.getElementById("d-cat").textContent=CATS[p[3]][0];
+  document.getElementById("d-title").textContent=p[1];
+  document.getElementById("d-full").textContent=p[2];
+  const cc=COMP[p[0]]||["",""];
+  document.getElementById("d-desc").textContent=p[5]+(cc[0]?" Key ingredients: "+cc[0]+".":"")+(cc[1]?" Pack: "+cc[1]+".":"");
+  document.getElementById("d-ask").onclick=()=>{dlg.close();document.getElementById("f-msg").value="I would like to know more about "+p[1]+".";};
+  if(dlg.showModal)dlg.showModal();
+}
+document.getElementById("d-x").addEventListener("click",()=>dlg.close());
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+document.getElementById("enq").addEventListener("submit",e=>{
+  e.preventDefault();const f=e.target,ok=document.getElementById("ok");
+  const n=f.name.value.trim(),ph=f.phone.value.trim();
+  if(!n||!ph){ok.textContent="Please add your name and phone number.";ok.classList.add("show");(n?f.phone:f.name).focus();return}
+  const txt=`Enquiry from lifexpharma.com\nName: ${n}\nPhone: ${ph}\nEmail: ${f.email.value.trim()}\nInterest: ${f.type.value}\n${f.message.value.trim()}`;
+  const url="https://wa.me/917015446368?text="+encodeURIComponent(txt);
+  ok.innerHTML="";ok.append("Thank you, "+n+". ");const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener";a.textContent="Open WhatsApp to send your enquiry";ok.append(a);ok.classList.add("show");
+  try{window.open(url,"_blank","noopener")}catch(_){}
+});
+render();
+{
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+// headline split
+const t=document.getElementById("mh-title");
+if(t){const words=t.textContent.trim().split(/\s+/);t.innerHTML=words.map((w,i)=>`<span class="w${i>=2?" hw":""}"><span style="animation-delay:${.15+i*.09}s">${esc(w)}</span></span>`).join(" ")}
+// reveal on scroll
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);const b=e.target.querySelector("[data-count]");if(b)countUp(b)}},{threshold:.15});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+function countUp(b){if(b.dataset.plain)return;const end=+b.dataset.count,suf=b.dataset.suffix||"",start=end>1000?end-30:0;if(RM){b.textContent=end+suf;return}const t0=performance.now(),d=1400;const step=n=>{const k=Math.min(1,(n-t0)/d),v=Math.round(start+(end-start)*(1-Math.pow(1-k,3)));b.textContent=v+suf;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+// falling leaves
+const cv=document.getElementById("leaves");
+if(cv&&!RM){
+  const cx=cv.getContext("2d");let W,H,L=[],run=true;const dpr=Math.min(2,devicePixelRatio||1);
+  const cols=["#6cb52d","#4c9a2a","#8fd14f","#2f7a3a","#a8d86a"];
+  const size=()=>{W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)};
+  const mk=y=>({x:Math.random()*W,y:y??Math.random()*H,s:8+Math.random()*18,r:Math.random()*6.28,vr:(Math.random()-.5)*.02,vy:.25+Math.random()*.6,ph:Math.random()*6.28,c:cols[Math.random()*cols.length|0],a:.35+Math.random()*.5});
+  const ro=new ResizeObserver(()=>{size();if(!L.length)L=Array.from({length:Math.round(Math.min(46,W/28))},()=>mk())});ro.observe(cv);
+  let mx=0;addEventListener("pointermove",e=>{mx=(e.clientX/innerWidth-.5)});
+  const vis=new IntersectionObserver(es=>{run=es[0].isIntersecting;if(run)requestAnimationFrame(draw)});vis.observe(cv);
+  function leaf(l){cx.save();cx.translate(l.x,l.y);cx.rotate(l.r);cx.globalAlpha=l.a;cx.fillStyle=l.c;cx.beginPath();cx.moveTo(0,-l.s);cx.quadraticCurveTo(l.s*.75,0,0,l.s);cx.quadraticCurveTo(-l.s*.75,0,0,-l.s);cx.fill();cx.globalAlpha=l.a*.6;cx.strokeStyle="#0b2a1c";cx.lineWidth=1;cx.beginPath();cx.moveTo(0,-l.s*.8);cx.lineTo(0,l.s*.8);cx.stroke();cx.restore()}
+  function draw(){if(!run)return;cx.clearRect(0,0,W,H);for(const l of L){l.ph+=.012;l.y+=l.vy;l.x+=Math.sin(l.ph)*.6+mx*.8;l.r+=l.vr;if(l.y>H+30){Object.assign(l,mk(-30))}leaf(l)}requestAnimationFrame(draw)}
+  requestAnimationFrame(draw);
+}
+// cursor glow, magnetic buttons, tilt
+if(!RM&&matchMedia("(hover:hover)").matches){
+  const g=document.createElement("div");g.className="cglow";document.body.append(g);
+  let gx=0,gy=0,tx=0,ty=0;addEventListener("pointermove",e=>{tx=e.clientX;ty=e.clientY;g.classList.add("on")});
+  (function loop(){gx+=(tx-gx)*.12;gy+=(ty-gy)*.12;g.style.transform=`translate(${gx}px,${gy}px)`;requestAnimationFrame(loop)})();
+  document.querySelectorAll(".mag").forEach(b=>{b.addEventListener("pointermove",e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});b.addEventListener("pointerleave",()=>{b.style.transform=""})});
+  document.addEventListener("pointermove",e=>{const c=e.target.closest(".tilt,.cg");document.querySelectorAll(".tilting").forEach(x=>{if(x!==c){x.style.transform="";x.classList.remove("tilting")}});if(!c)return;const r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;c.classList.add("tilting");c.style.transform=`perspective(700px) rotateY(${px*10}deg) rotateX(${-py*10}deg) translateY(-4px)`});
+}
+// featured products slider
+const ft=document.getElementById("ftrack");
+if(ft){
+  const pick=["xportho-ortho-oil-joint-muscle-pain-relief-60ml","liv-a-ayurvedic-liver-tonic-syrup-for-body-detox-200ml","lifepro-protein-chocolate-flavour-with-vitamins-dha-200gm","ashwagandha-350mg-capsules-30-ct","xpercee-vitamin-c-zinc-and-d3-syrup-immunity-booster-200ml","himalayan-shilajit-drops-ayurvedic-wellness-formula","dant-xpert-herbal-toothpaste-for-cavity-gums","vitamin-c-face-serum-30ml-ayurvedic-bright-skin","smartgrow-kids-choco-protein-dha","rapidrelief-ayurvedic-roll-on-oil-for-joint-muscle-pains","mindlife-syrup-ayurvedic-memory-brain-power-booster-200ml","aura-ayurveda-amla-giloy-aloevera-500ml"];
+  ft.innerHTML=pick.map(k=>{const i=P.findIndex(p=>p[0]===k);if(i<0)return"";const p=P[i];return `<button class="ft-card" data-i="${i}">${pack(p)}<div class="t"><span>${esc(FCAT[PCAT[p[0]]][1])}</span><h3>${esc(p[1])}</h3></div></button>`}).join("");
+  ft.addEventListener("click",e=>{const b=e.target.closest(".ft-card");if(b)openP(+b.dataset.i)});
+  const stepW=()=>(ft.firstElementChild?.getBoundingClientRect().width||250)+18;
+  const nx=d=>{const max=ft.scrollWidth-ft.clientWidth;let to=ft.scrollLeft+d*stepW();if(to>max+4)to=0;if(to<-4)to=max;ft.scrollTo({left:to,behavior:RM?"auto":"smooth"})};
+  let ftT=null;const ftStop=()=>{clearInterval(ftT);ftT=null};
+  document.getElementById("fprev").addEventListener("click",()=>{nx(-1);ftStop()});
+  document.getElementById("fnext").addEventListener("click",()=>{nx(1);ftStop()});
+  ft.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){nx(1);ftStop()}if(e.key==="ArrowLeft"){nx(-1);ftStop()}});
+  if(!RM){ftT=setInterval(()=>{if(!document.hidden)nx(1)},3200);ft.addEventListener("pointerdown",ftStop);ft.addEventListener("focusin",ftStop)}
+}
+// scroll-driven story and process (GSAP)
+const story=document.getElementById("story"),proc=document.getElementById("manufacturing");
+const caps=[...document.querySelectorAll(".cap")],prog=document.getElementById("st-prog");
+const dust=document.getElementById("dust");
+if(dust){let h="";for(let i=0;i<36;i++)h+=`<circle cx="400" cy="560" r="${3+Math.random()*5}" opacity="0"/>`;dust.innerHTML=h}
+function setStatic(){story?.classList.add("static");proc?.classList.add("static")}
+function startGsap(){
+  const G=window.gsap,ST=window.ScrollTrigger;
+  if(!G||!ST||RM){setStatic();return}
+  G.registerPlugin(ST);
+  const herbs=[["#h-tulsi",150,190],["#h-amla",630,170],["#h-ashwa",130,470],["#h-giloy",670,430],["#h-haldi",400,120]];
+  // idle float on herbs before scroll
+  herbs.forEach(([s],i)=>G.to(s+" > *",{y:"+=8",duration:2+i*.3,yoyo:true,repeat:-1,ease:"sine.inOut"}));
+  const tl=G.timeline({defaults:{ease:"power2.inOut"},scrollTrigger:{trigger:story,pin:".st-pin",start:"top top",end:"+=3600",scrub:1,
+    onUpdate:s=>{const p=s.progress;prog.style.width=(p*100)+"%";const k=p<.18?0:p<.42?1:p<.62?2:p<.78?3:4;caps.forEach((c,i)=>c.classList.toggle("on",i===k))}}});
+  tl.to({},{duration:1});
+  herbs.forEach(([s,x,y],i)=>tl.to(s,{x:400-x,y:560-y,scale:.25,opacity:0,rotation:i%2?160:-160,transformOrigin:"50% 50%",duration:1.6},1+i*.18));
+  tl.to("#pestle",{rotation:-40,transformOrigin:"457px 590px",duration:.35,repeat:5,yoyo:true,ease:"sine.inOut"},2.2);
+  tl.to("#paste",{opacity:1,duration:.6},2.6);
+  const ds=[...dust.children];
+  tl.to(ds,{opacity:1,attr:{cx:()=>400+(Math.random()-.5)*360,cy:()=>300+Math.random()*240},duration:1,stagger:.01,ease:"power2.out"},3.6);
+  tl.to("#bottle",{opacity:1,duration:.8},4.4);
+  tl.to(ds,{attr:{cx:400,cy:310},opacity:0,duration:1,stagger:.01,ease:"power2.in"},4.8);
+  tl.to("#mortar",{y:220,opacity:0,duration:1},4.8);
+  tl.to("#liq",{attr:{y:330},duration:2,ease:"none"},5.2);
+  tl.to("#wave",{y:-320,duration:2,ease:"none"},5.2);
+  tl.from("#cap",{y:-80,opacity:0,duration:.6,ease:"back.out(2)"},7.1);
+  tl.fromTo("#label",{x:-260,opacity:0},{x:0,opacity:1,duration:1,ease:"power3.out"},7.4);
+  tl.to("#bottle",{scale:.82,transformOrigin:"400px 650px",duration:1},8.6);
+  tl.to("#packs .pk",{opacity:1,duration:.6,stagger:.18,ease:"back.out(2)"},8.8);
+  tl.from("#packs .pk",{y:80,duration:.8,stagger:.18,ease:"back.out(1.6)"},8.8);
+  tl.fromTo(".stamp",{scale:2.4,rotation:-30,opacity:0,transformOrigin:"50% 50%"},{scale:1,rotation:-8,opacity:1,duration:.7,stagger:.25,ease:"back.out(2)"},9.6);
+  tl.to({},{duration:.8});
+  // horizontal process
+  const mm=G.matchMedia();
+  mm.add("(min-width: 861px)",()=>{
+    const tr=document.getElementById("prtrack");
+    const dist=()=>Math.max(0,tr.scrollWidth-innerWidth+40);
+    G.to(tr,{x:()=>-dist(),ease:"none",scrollTrigger:{trigger:proc,pin:".pr-pin",start:"top top",end:()=>"+="+dist(),scrub:1,invalidateOnRefresh:true}});
+    G.utils.toArray(".pr-card").forEach((c,i)=>G.from(c,{y:60,opacity:0,duration:.8,delay:i*.08,scrollTrigger:{trigger:proc,start:"top 70%"}}));
+  });
+  mm.add("(max-width: 860px)",()=>{proc.classList.add("static");return()=>proc.classList.remove("static")});
+  // parallax on hero seal and section headings
+  G.to(".seal",{y:120,rotate:12,ease:"none",scrollTrigger:{trigger:".mhero",start:"top top",end:"bottom top",scrub:true}});
+  G.utils.toArray("#categories .cg").forEach((c,i)=>G.from(c,{y:70,opacity:0,rotate:i%2?2:-2,duration:.9,ease:"power3.out",scrollTrigger:{trigger:c,start:"top 88%"}}));
+  addEventListener("load",()=>ST.refresh());
+}
+if(window.gsap)startGsap();else{let n=0;const w=setInterval(()=>{if(window.gsap&&window.ScrollTrigger){clearInterval(w);startGsap()}else if(++n>40){clearInterval(w);setStatic()}},100)}
+}
+
+}
+</script>
+</body>
+</html>
