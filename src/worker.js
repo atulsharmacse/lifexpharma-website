@@ -80,7 +80,7 @@ async function api(req, env, ctx, url) {
     return json({ ok: true }, 200, { "set-cookie": "lx_admin=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0" });
   }
   if (!p.startsWith("/api/admin/")) return json({ error: "Not found" }, 404);
-  if (p === "/api/admin/me") return json({ admin: await isAdmin(req, env), configured: !!env.ADMIN_PASSWORD });
+  if (p === "/api/admin/me") return json({ admin: await isAdmin(req, env), configured: !!env.ADMIN_PASSWORD, ai: !!env.DEEPSEEK_API_KEY });
   if (!(await isAdmin(req, env))) return json({ error: "Please sign in" }, 401);
   if (m !== "GET" && req.headers.get("x-lx-admin") !== "1") return json({ error: "Bad request" }, 400);
 
@@ -105,6 +105,8 @@ async function api(req, env, ctx, url) {
     const r = await env.DB.prepare("INSERT INTO images (mime,data) VALUES (?,?) RETURNING id").bind(type, buf).first();
     return json({ id: r.id, url: "/img/" + r.id });
   }
+
+  if (kind === "ai" && m === "POST") return ai(req, env, id);
 
   if (kind === "posts") {
     if (m === "GET" && !id) {
@@ -184,6 +186,77 @@ async function api(req, env, ctx, url) {
       return json({ ok: true });
     }
     if (m === "DELETE") { await env.DB.prepare("DELETE FROM leads WHERE id=?").bind(+id).run(); return json({ ok: true }); }
+  }
+  return json({ error: "Not found" }, 404);
+}
+
+/* ---------- AI blog writer (DeepSeek) ---------- */
+const COMPANY = `Lifexpert Pharmaceuticals Pvt. Ltd. is a pharmaceutical, Ayurvedic and nutraceutical manufacturer established in 2020 in Kalka (Panchkula), Haryana, India.
+It runs an ISO 9001:2015 and WHO-GMP compliance certified plant and offers third party manufacturing (contract manufacturing) and private labelling.
+Product formats include Ayurvedic syrups and juices, capsules and tablets, oils, roll-ons, drops, powders, kadha and sachets, protein powders, multivitamin syrups,
+creams, lotions, serums, face wash, soap, shampoo and herbal toothpaste. Website: www.lifexpharma.com. Phone/WhatsApp: +91 70154 46368.`;
+const RULES = `Rules you must follow:
+- Write in clear Indian English for business owners, pharmacists, distributors and health-conscious readers.
+- Never claim a product cures, treats or prevents a disease. Use careful wording such as "traditionally used for" or "may support", and suggest consulting a doctor or Ayurvedic practitioner.
+- Do not invent statistics, studies, prices, awards, certifications, customer names or testimonials. Only use the company facts given.
+- Do not mention competitors by name.
+- Mention Lifexpert naturally (at most 2-3 times) and end with a short call to action to send an enquiry for third party manufacturing or products.`;
+
+async function deepseek(env, system, user, maxTokens) {
+  if (!env.DEEPSEEK_API_KEY) throw Object.assign(new Error("Add your DeepSeek API key in Cloudflare first (secret name DEEPSEEK_API_KEY)."), { status: 503 });
+  const r = await fetch((env.DEEPSEEK_BASE || "https://api.deepseek.com") + "/chat/completions", {
+    method: "POST",
+    headers: { "content-type": "application/json", authorization: "Bearer " + env.DEEPSEEK_API_KEY },
+    body: JSON.stringify({
+      model: env.DEEPSEEK_MODEL || "deepseek-flash", thinking: { type: "disabled" }, temperature: 0.7, max_tokens: maxTokens,
+      response_format: { type: "json_object" },
+      messages: [{ role: "system", content: system }, { role: "user", content: user }],
+    }),
+  });
+  const t = await r.text();
+  if (!r.ok) { console.error("deepseek", r.status, t.slice(0, 300)); throw Object.assign(new Error(r.status === 401 ? "DeepSeek rejected the API key. Check the DEEPSEEK_API_KEY secret." : r.status === 402 ? "Your DeepSeek balance is empty. Top up at platform.deepseek.com." : "DeepSeek error " + r.status), { status: 502 }); }
+  const j = JSON.parse(t);
+  const c = j.choices?.[0]?.message?.content || "";
+  try { return JSON.parse(c); } catch { throw Object.assign(new Error("The AI reply was incomplete. Please try again."), { status: 502 }); }
+}
+
+async function ai(req, env, action) {
+  const b = await body(req);
+  try {
+    if (action === "keywords") {
+      const topic = clip(b.topic, 300) || "third party manufacturing of Ayurvedic and nutraceutical products in India";
+      const out = await deepseek(env,
+        `You are an SEO strategist for an Indian pharmaceutical manufacturer.\n${COMPANY}\n${RULES}\nReply only with JSON.`,
+        `Suggest 12 blog keyword ideas for the topic: "${topic}". Mix buyer-intent keywords (for brand owners looking for a manufacturer) and informational keywords (for readers learning about ingredients or formats). Focus on searches in India.
+Return JSON: {"keywords":[{"keyword":"...","title":"a compelling blog title using the keyword","intent":"buyer" or "info"}]}`, 2000);
+      const list = (out.keywords || []).filter((k) => k && k.keyword && k.title).slice(0, 15).map((k) => ({ keyword: clip(k.keyword, 120), title: clip(k.title, 160), intent: k.intent === "buyer" ? "buyer" : "info" }));
+      return json({ keywords: list });
+    }
+    if (action === "write") {
+      const title = clip(b.title, 200), keyword = clip(b.keyword, 160) || title;
+      if (!title) return json({ error: "Add a title" }, 400);
+      const words = { short: 600, standard: 1000, long: 1500 }[b.length] || 1000;
+      const extra = clip(b.notes, 600);
+      const out = await deepseek(env,
+        `You are an expert healthcare content writer for an Indian pharmaceutical manufacturer.\n${COMPANY}\n${RULES}\nReply only with JSON.`,
+        `Write a blog post.
+Title: ${title}
+Main keyword: ${keyword} (use it in the first paragraph, one H2 and naturally 3-5 times overall)
+Length: about ${words} words.${extra ? "\nExtra instructions: " + extra : ""}
+Format the body as clean HTML using only <h2>, <h3>, <p>, <ul>, <ol>, <li>, <strong>, <em>, <blockquote>, <table>, <tr>, <th>, <td>. No <h1>, no inline styles, no images, no markdown.
+Include a short FAQ section at the end with 3 questions as <h3> and answers as <p>.
+Return JSON: {"title":"final title (max 70 characters)","excerpt":"meta description, 140-160 characters","html":"<h2>...</h2>..."}`, 6000);
+      const html = String(out.html || "").trim();
+      if (!html) return json({ error: "The AI returned an empty article. Try again." }, 502);
+      const finalTitle = clip(out.title || title, 200);
+      let slug = slugify(finalTitle);
+      if (await env.DB.prepare("SELECT 1 FROM posts WHERE slug=?").bind(slug).first()) slug += "-" + Date.now().toString(36).slice(-4);
+      const r = await env.DB.prepare("INSERT INTO posts (slug,title,excerpt,body,status) VALUES (?,?,?,?, 'draft') RETURNING id")
+        .bind(slug, finalTitle, clip(out.excerpt, 300), clip(html, 400000)).first();
+      return json({ id: r.id, title: finalTitle, slug });
+    }
+  } catch (e) {
+    return json({ error: e.message }, e.status || 500);
   }
   return json({ error: "Not found" }, 404);
 }

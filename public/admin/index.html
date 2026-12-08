@@ -223,11 +223,45 @@ async function blog(){
   const sub=location.hash.split("/")[1];
   if(sub)return postEditor(sub==="new"?null:+sub);
   const {posts}=await api("posts");
-  $("#main").innerHTML=`<div class="top"><h1>Blog</h1><a class="btn" href="/blog" target="_blank" rel="noopener">View blog ↗</a><a class="btn or" href="#blog/new">+ New post</a></div>
-  <div class="panel">${posts.length?`<div class="tw"><table><thead><tr><th></th><th>Title</th><th>Status</th><th>Updated</th><th></th></tr></thead><tbody>${posts.map(p=>`<tr class="click" onclick="location.hash='blog/${p.id}'"><td>${p.cover_id?`<img class="thumb" src="/img/${p.cover_id}" alt="">`:`<span class="thumb"></span>`}</td><td><b>${esc(p.title)}</b><br><small>/blog/${esc(p.slug)}</small></td><td><span class="pill st-${p.status}">${p.status}</span></td><td><small>${fmt(p.updated_at)}</small></td><td>${p.status==="published"?`<a class="btn sm" href="/blog/${esc(p.slug)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Open ↗</a>`:""}</td></tr>`).join("")}</tbody></table></div>`:`<div class="empty">No posts yet. <a href="#blog/new">Write your first post</a>.</div>`}</div>`;
+  $("#main").innerHTML=`<div class="top"><h1>Blog</h1><a class="btn" href="/blog" target="_blank" rel="noopener">View blog ↗</a><button class="btn" id="aiw">✨ AI writer</button><a class="btn or" href="#blog/new">+ New post</a></div>
+  <div class="panel">${posts.length?`<div class="tw"><table><thead><tr><th></th><th>Title</th><th>Status</th><th>Updated</th><th></th></tr></thead><tbody>${posts.map(p=>`<tr class="click" onclick="location.hash='blog/${p.id}'"><td>${p.cover_id?`<img class="thumb" src="/img/${p.cover_id}" alt="">`:`<span class="thumb"></span>`}</td><td><b>${esc(p.title)}</b><br><small>/blog/${esc(p.slug)}</small></td><td><span class="pill st-${p.status}">${p.status}</span></td><td><small>${fmt(p.updated_at)}</small></td><td>${p.status==="published"?`<a class="btn sm" href="/blog/${esc(p.slug)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Open ↗</a>`:""}</td></tr>`).join("")}</tbody></table></div>`:`<div class="empty">No posts yet. <a href="#blog/new">Write your first post</a>, or try the ✨ AI writer.</div>`}</div>`;
+  $("#aiw").onclick=aiWriter;
 }
 let tmceLoad=null;
 function loadTinyMCE(){return tmceLoad||(tmceLoad=new Promise((res,rej)=>{const sc=document.createElement("script");sc.src="/js/tinymce/tinymce.min.js";sc.onload=res;sc.onerror=rej;document.head.append(sc)}))}
+function aiWriter(){
+  openDrawer(`<div class="dh"><h2>✨ AI blog writer</h2><button class="btn sm" data-close>Close</button></div><div class="db" id="aib">
+  <p class="hint">The AI writes drafts with DeepSeek. Nothing is published until you review and click Publish.</p>
+  <label>1. Topic<input id="ait" placeholder="e.g. Ayurvedic syrup third party manufacturing" value=""></label>
+  <button class="btn" id="aik">Suggest keywords</button>
+  <div id="ail"></div>
+  <label>Or write from your own title<input id="aio" placeholder="e.g. How to start your own nutraceutical brand in India"></label>
+  <div class="two"><label>Length<select id="ailen"><option value="short">Short (~600 words)</option><option value="standard" selected>Standard (~1,000 words)</option><option value="long">Long (~1,500 words)</option></select></label>
+  <label>Extra instructions (optional)<input id="ainote" placeholder="e.g. mention minimum order quantity"></label></div>
+  <div id="aip"></div></div>
+  <div class="df"><button class="btn pri" id="aigo">Write drafts</button><span class="hint" id="aic" style="align-self:center"></span></div>`);
+  const sel=()=>[...document.querySelectorAll("#ail input[type=checkbox]:checked")].map(c=>({keyword:c.dataset.k,title:c.closest("li").querySelector("input[type=text]").value}));
+  const upd=()=>{const n=sel().length+($("#aio").value.trim()?1:0);$("#aic").textContent=n?n+" selected (max 5)":"Pick 3 to 5 keywords, or type a title";$("#aigo").textContent=n>1?`Write ${n} drafts`:"Write draft"};
+  $("#aio").oninput=upd;upd();
+  $("#aik").onclick=async()=>{const b=$("#aik");b.disabled=true;b.textContent="Thinking...";
+    try{const r=await send("ai/keywords","POST",{topic:$("#ait").value});
+      $("#ail").innerHTML=`<ul style="list-style:none;padding:0;margin:0;display:grid;gap:8px">${r.keywords.map((k,i)=>`<li style="display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 10px"><input type="checkbox" data-k="${esc(k.keyword)}" ${i<3?"checked":""} style="width:auto"><b style="font-size:14px">${esc(k.keyword)} <span class="pill ${k.intent==="buyer"?"st-new":"st-contacted"}">${k.intent==="buyer"?"buyer":"info"}</span></b><span></span><input type="text" value="${esc(k.title)}" style="padding:6px 10px;font-size:14px"></li>`).join("")}</ul>`;
+      document.querySelectorAll("#ail input[type=checkbox]").forEach(c=>c.onchange=()=>{if(sel().length>5){c.checked=false;toast("Up to 5 at a time")}upd()});upd();
+    }catch(e){toast(e.message)}b.disabled=false;b.textContent="Suggest keywords again"};
+  $("#aigo").onclick=async()=>{
+    const jobs=sel();const own=$("#aio").value.trim();if(own)jobs.unshift({keyword:own,title:own});
+    if(!jobs.length){toast("Pick a keyword or type a title");return}if(jobs.length>5){toast("Up to 5 at a time");return}
+    const go=$("#aigo");go.disabled=true;
+    $("#aip").innerHTML=`<div class="panel"><h2>Writing ${jobs.length} draft${jobs.length>1?"s":""}</h2><ul style="margin:0;padding:12px 18px 14px 36px;display:grid;gap:6px">${jobs.map((j,i)=>`<li id="aj${i}">${esc(j.title)}: <span class="hint">waiting</span></li>`).join("")}</ul></div>`;
+    for(const [i,j] of jobs.entries()){
+      const li=$("#aj"+i);li.querySelector("span").textContent="writing (about 30-60 seconds)...";
+      try{const r=await send("ai/write","POST",{...j,length:$("#ailen").value,notes:$("#ainote").value});li.innerHTML=`${esc(r.title)}: <a href="#blog/${r.id}">open draft</a> ✓`}
+      catch(e){li.innerHTML=`${esc(j.title)}: <span class="err">${esc(e.message)}</span>`;if(/API key|balance/.test(e.message))break}
+    }
+    go.disabled=false;go.textContent="Write more";toast("Done. Review the drafts, then publish.");
+    if(location.hash==="#blog")blog().then(()=>{}).catch(()=>{});
+  };
+}
 async function postEditor(id){
   const p=id?(await api("posts/"+id)).post:{title:"",slug:"",excerpt:"",body:"",cover_id:null,status:"draft"};
   if(!p){location.hash="blog";return}
