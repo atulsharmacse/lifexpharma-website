@@ -143,6 +143,13 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
 .tbl td.pk{white-space:nowrap}
 .tbl td.cp{color:var(--mute)}
 @media(max-width:600px){.tbl thead{display:none}.tbl tr{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 12px;padding:12px;border-top:1px solid var(--line)}.tbl td{border:0;padding:0;background:none!important}.tbl td.sr{display:none}.tbl td.im{grid-row:span 3;width:auto}.tbl td.pk,.tbl td.fm{font-size:13px;color:var(--mute)}}
+.blogsec .bh{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.ghost-d{border:1.5px solid var(--line);color:var(--ink)}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
+.bpost{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card);color:inherit;text-decoration:none;transition:transform .3s,box-shadow .3s}
+.bpost:hover{transform:translateY(-4px);box-shadow:0 16px 32px -18px rgba(15,61,42,.5)}
+.bpost .im{aspect-ratio:16/9;background:linear-gradient(135deg,#e8f4ea,#fff1e4)}.bpost .im img{width:100%;height:100%;object-fit:cover;display:block}
+.bpost .b{padding:16px 18px 20px}.bpost time{font-size:13px;color:var(--mute)}.bpost h3{font-size:19px;margin:6px 0}.bpost p{margin:0;color:var(--mute);font-size:15px}
 .empty{padding:40px;text-align:center;color:var(--mute);border:1.5px dashed var(--line);border-radius:16px;margin-top:22px}
 /* quality */
 .quality{background:var(--deep);color:#eef6f1}
@@ -330,12 +337,12 @@ dialog::backdrop{background:rgba(6,20,13,.6)}
   <nav class="nav" aria-label="Main">
     <a class="brand" href="#top" aria-label="Lifexpert Pharmaceuticals Pvt. Ltd. home"><img class="lg lg-l" src="images/logo.png" alt="Lifexpert Pharmaceuticals Pvt. Ltd." width="600" height="140"><img class="lg lg-d" src="images/logo-light.png" alt="" width="600" height="140"></a>
     <div class="links">
-      <a href="#story">Our process</a>
       <a href="#about">About</a>
       <a href="#manufacturing">Manufacturing</a>
       <div class="mm" id="mm"><button class="mmb" id="mmb" aria-expanded="false" aria-controls="mmp">Categories <span aria-hidden="true">▾</span></button><div class="mmp" id="mmp" hidden></div></div>
       <a href="#products">Products</a>
       <a href="#social">Videos</a>
+      <a href="/blog">Blog</a>
       <a href="#quality">Quality</a>
       <a href="#contact">Contact</a>
     </div>
@@ -506,6 +513,12 @@ dialog::backdrop{background:rgba(6,20,13,.6)}
   </div>
 </section>
 
+<section class="band blogsec" id="blog" hidden>
+  <div class="wrap">
+    <div class="bh"><h2>From our blog</h2><a class="btn ghost-d" href="/blog">All articles →</a></div>
+    <div class="bgrid" id="bgrid"></div>
+  </div>
+</section>
 <section class="band contact" id="contact">
   <div class="wrap split">
     <div>
@@ -550,7 +563,7 @@ dialog::backdrop{background:rgba(6,20,13,.6)}
       <img src="images/logo-light.png" alt="Lifexpert Pharmaceuticals Pvt. Ltd." width="600" height="140" style="width:220px;height:auto">
       <p style="margin-top:10px">A WHO-GMP compliance and ISO 9001:2015 certified company, dedicated to quality as our first priority.</p>
     </div>
-    <div><h3>Company</h3><ul><li><a href="#about">About us</a></li><li><a href="#manufacturing">Manufacturing</a></li><li><a href="#quality">Quality</a></li><li><a href="#contact">Contact us</a></li></ul></div>
+    <div><h3>Company</h3><ul><li><a href="#about">About us</a></li><li><a href="#manufacturing">Manufacturing</a></li><li><a href="/blog">Blog</a></li><li><a href="#quality">Quality</a></li><li><a href="#contact">Contact us</a></li></ul></div>
     <div><h3>Products</h3><ul id="fcats"></ul></div>
     <div><h3>Contact</h3><ul><li><a href="https://www.instagram.com/lifexpert_pharma/" target="_blank" rel="noopener">Instagram</a></li><li><a href="tel:+917015446368">+91 70154 46368</a></li><li><a href="mailto:Lifexpertpharmaceuticals@gmail.com" style="overflow-wrap:anywhere">Lifexpertpharmaceuticals@gmail.com</a></li><li>Kalka, Distt. Panchkula, Haryana</li></ul></div>
   </div>
@@ -707,10 +720,13 @@ const COMP={
 const grid=document.getElementById("grid"),q=document.getElementById("q"),cats=document.getElementById("cats"),count=document.getElementById("count");
 let cur="all",curF="all",view="grid";
 const fsel=document.getElementById("fsel"),cnt=k=>P.filter(p=>PCAT[p[0]]===k).length;
+function buildMenus(){
 fsel.innerHTML=`<option value="all">All categories (${P.length})</option>`+GROUPS.map(([g,l])=>`<optgroup label="${esc(g)}">${l.map(([k,v])=>`<option value="${k}">${esc(g+": "+v)} (${cnt(k)})</option>`).join("")}</optgroup>`).join("");
-const links=l=>`<ul>${l.map(([k,v])=>`<li><a href="#products" data-fk="${k}">${esc(v)}<small>${cnt(k)||"Enquire"}</small></a></li>`).join("")}</ul>`;
+links=l=>`<ul>${l.map(([k,v])=>`<li><a href="#products" data-fk="${k}">${esc(v)}<small>${cnt(k)||"Enquire"}</small></a></li>`).join("")}</ul>`;
 document.getElementById("mmp").innerHTML=GROUPS.map(([g,l])=>`<div><h4>${esc(g)}</h4>${links(l)}</div>`).join("");
 document.getElementById("cgrid").innerHTML=GROUPS.map(([g,l])=>`<div class="cg"><h3><i></i>${esc(g)}</h3>${links(l)}</div>`).join("");
+}
+let links;buildMenus();
 const mmb=document.getElementById("mmb"),mmp=document.getElementById("mmp");
 function mmSet(o){mmp.hidden=!o;mmb.setAttribute("aria-expanded",o)}
 mmb.addEventListener("click",e=>{e.stopPropagation();mmSet(mmp.hidden)});
@@ -763,12 +779,10 @@ document.getElementById("enq").addEventListener("submit",async e=>{
   const txt=`Enquiry from lifexpharma.com\nName: ${n}\nPhone: ${ph}\nEmail: ${em}\nInterest: ${f.type.value}\n${f.message.value.trim()}`;
   const wa="https://wa.me/917015446368?text="+encodeURIComponent(txt);
   btn.disabled=true;btn.textContent="Sending...";ok.classList.remove("show");
-  const data={name:n,phone:ph,email:em||"(not given)",interest:f.type.value,message:f.message.value.trim()||"(no message)",_subject:"New website enquiry: "+n+" ("+f.type.value+")",_template:"table",_captcha:"false"};
-  if(em)data._replyto=em;
   try{
-    const r=await fetch("https://formsubmit.co/ajax/Lifexpertpharmaceuticals@gmail.com",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)});
+    const r=await fetch("/api/lead",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:n,phone:ph,email:em,interest:f.type.value,message:f.message.value.trim(),source:location.pathname+location.hash,_honey:f._honey.value})});
     const j=await r.json().catch(()=>({}));
-    if(!r.ok||String(j.success)==="false")throw new Error(j.message||r.status);
+    if(!r.ok)throw new Error(j.error||r.status);
     ok.textContent="Thank you, "+n+". Your enquiry has been sent and our team will contact you soon.";f.reset();
   }catch(err){
     ok.innerHTML="";ok.append("Sorry, the form could not be sent just now. ");const a=document.createElement("a");a.href=wa;a.target="_blank";a.rel="noopener";a.textContent="Send it on WhatsApp instead";ok.append(a);
@@ -776,6 +790,32 @@ document.getElementById("enq").addEventListener("submit",async e=>{
   ok.classList.add("show");btn.disabled=false;btn.textContent="Send enquiry";
 });
 render();
+// products and blog posts added in the admin dashboard
+fetch("/api/catalog").then(r=>r.ok?r.json():null).then(d=>{
+  if(!d)return;
+  const hid=new Set(d.hidden||[]);
+  for(let i=P.length-1;i>=0;i--)if(hid.has(P[i][0]))P.splice(i,1);
+  for(const x of d.products||[]){
+    if(!CATS[x.health]||!FCAT[x.category]||P.some(p=>p[0]===x.slug))continue;
+    P.push([x.slug,x.short_name,x.full_name,x.health,x.form||"capsule",x.description||""]);
+    PCAT[x.slug]=x.category;COMP[x.slug]=[x.ingredients||"",x.pack_size||""];
+    if(x.image_id)IMG[x.slug]="/img/"+x.image_id;
+  }
+  buildMenus();render();
+  const ft=document.getElementById("ftrack");
+  if(ft){
+    [...ft.children].forEach(c=>{const p=P[+c.dataset.i];if(!p||hid.has(p[0]))c.remove()});
+    // indexes shift after hiding, so re-point the existing cards by name
+    [...ft.children].forEach(c=>{const h=c.querySelector("h3")?.textContent;const i=P.findIndex(p=>p[1]===h);if(i>=0)c.dataset.i=i});
+    for(const x of (d.products||[]).filter(x=>x.featured)){const i=P.findIndex(p=>p[0]===x.slug);if(i<0)continue;const p=P[i];ft.insertAdjacentHTML("afterbegin",`<button class="ft-card" data-i="${i}">${pack(p)}<div class="t"><span>${esc(FCAT[PCAT[p[0]]][1])}</span><h3>${esc(p[1])}</h3></div></button>`)}
+  }
+}).catch(()=>{});
+fetch("/api/posts?limit=3").then(r=>r.ok?r.json():null).then(d=>{
+  if(!d||!d.posts.length)return;
+  const fd=t=>t?new Date(t.replace(" ","T")+"Z").toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"}):"";
+  document.getElementById("bgrid").innerHTML=d.posts.map(p=>`<a class="bpost" href="/blog/${encodeURIComponent(p.slug)}"><div class="im">${p.cover_id?`<img src="/img/${p.cover_id}" alt="" loading="lazy">`:""}</div><div class="b"><time>${fd(p.published_at)}</time><h3>${esc(p.title)}</h3><p>${esc(p.excerpt||"")}</p></div></a>`).join("");
+  document.getElementById("blog").hidden=false;
+}).catch(()=>{});
 {
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 // headline split

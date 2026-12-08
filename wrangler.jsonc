@@ -1,5 +1,14 @@
 {
   "name": "lifexpharma",
+  "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./public" }
+  "observability": { "enabled": true },
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/blog", "/blog/*", "/img/*", "/sitemap.xml"]
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "lifexpharma-db", "database_id": "18ddb9de-e12e-469c-8a77-97fee143ae31" }
+  ]
 }
