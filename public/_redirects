@@ -1,0 +1,20 @@
+# Old WordPress / WooCommerce links -> sections of the new site
+/product/*            /#products     301
+/products/*           /#products     301
+/product-category/*   /#categories   301
+/shop                 /#products     301
+/shop/*               /#products     301
+/cart                 /#contact      301
+/checkout             /#contact      301
+/my-account           /              301
+/my-account/*         /              301
+/about                /#about        301
+/about/*              /#about        301
+/about-us             /#about        301
+/about-us/*           /#about        301
+/contact              /#contact      301
+/contact/*            /#contact      301
+/contact-us           /#contact      301
+/contact-us/*         /#contact      301
+/third-party-manufacturing   /#manufacturing 301
+/third-party-manufacturing/* /#manufacturing 301
