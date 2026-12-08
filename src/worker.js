@@ -120,7 +120,7 @@ async function api(req, env, ctx, url) {
       let slug = slugify(b.slug || title);
       const clash = await env.DB.prepare("SELECT id FROM posts WHERE slug=? AND id<>?").bind(slug, +id || 0).first();
       if (clash) slug += "-" + Date.now().toString(36).slice(-4);
-      const vals = [slug, title, clip(b.excerpt, 400), clip(b.body, 100000), b.cover_id ? +b.cover_id : null, status];
+      const vals = [slug, title, clip(b.excerpt, 400), clip(b.body, 400000), b.cover_id ? +b.cover_id : null, status];
       if (m === "POST") {
         const r = await env.DB.prepare("INSERT INTO posts (slug,title,excerpt,body,cover_id,status,published_at) VALUES (?,?,?,?,?,?,?) RETURNING id").bind(...vals, status === "published" ? now() : null).first();
         return json({ id: r.id, slug });
@@ -242,6 +242,29 @@ async function image(env, id) {
 }
 
 /* ---------- blog pages ---------- */
+const ALLOWED = new Set("p br h1 h2 h3 h4 h5 h6 strong b em i u s strike sub sup span div a img figure figcaption ul ol li blockquote hr table thead tbody tfoot tr th td caption colgroup col pre code iframe".split(" "));
+const ATTRS = new Set(["href", "src", "alt", "title", "width", "height", "style", "colspan", "rowspan", "target", "rel", "class", "allowfullscreen", "frameborder", "allow", "loading"]);
+const EMBED = /^https:\/\/(www\.)?(youtube\.com|youtube-nocookie\.com|player\.vimeo\.com|instagram\.com)\//;
+async function clean(htmlIn) {
+  const rw = new HTMLRewriter()
+    .on("script,style,object,embed,form,input,button,textarea,select,link,meta,base,svg,math,noscript,template", { element(e) { e.remove(); } })
+    .on("*", {
+      element(e) {
+        if (!ALLOWED.has(e.tagName)) { e.removeAndKeepContent(); return; }
+        for (const [n, v] of [...e.attributes]) {
+          const val = String(v).trim();
+          if (!ATTRS.has(n)) { e.removeAttribute(n); continue; }
+          if ((n === "href" || n === "src") && !/^(https?:|\/|#|mailto:|tel:)/i.test(val)) e.removeAttribute(n);
+          if (n === "style" && /expression|javascript:|url\s*\(|@import|behavior/i.test(val)) e.removeAttribute(n);
+        }
+        if (e.tagName === "iframe") { const src = e.getAttribute("src") || ""; if (!EMBED.test(src)) e.remove(); else e.setAttribute("loading", "lazy"); }
+        if (e.tagName === "a" && e.getAttribute("target") === "_blank") e.setAttribute("rel", "noopener");
+        if (e.tagName === "img") e.setAttribute("loading", "lazy");
+      },
+    });
+  return rw.transform(new Response(htmlIn, { headers: { "content-type": "text/html" } })).text();
+}
+const isHtml = (b) => /^\s*</.test(b || "");
 function md(src) {
   const inline = (s) => esc(s)
     .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (_, a, u) => /^(https?:\/\/|\/)/.test(u) ? `<img src="${u}" alt="${a}" loading="lazy">` : "")
@@ -291,7 +314,7 @@ header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop
 .pc .b{padding:18px 20px 22px}.pc h2{font-size:21px;margin:6px 0 8px}.pc p{margin:0;color:var(--mute);font-size:15px}.pc time,.meta{color:var(--mute);font-size:14px}
 article{max-width:760px;margin:0 auto;padding:40px 20px 64px}article h1{font-size:clamp(30px,5vw,46px);margin:8px 0 12px}
 article .cover{border-radius:18px;margin:18px 0 26px;width:100%;aspect-ratio:16/9;object-fit:cover}
-article .c img{border-radius:12px}article blockquote{margin:20px 0;padding:6px 18px;border-left:4px solid var(--leaf);background:var(--soft);border-radius:0 10px 10px 0}
+article .c img{border-radius:12px;max-width:100%;height:auto}article .c figure{margin:18px 0}article .c figcaption{font-size:14px;color:var(--mute);text-align:center}article .c table{border-collapse:collapse;width:100%;margin:18px 0;display:block;overflow-x:auto}article .c td,article .c th{border:1px solid var(--line);padding:8px 10px}article .c iframe{max-width:100%;border:0;border-radius:12px}article .c h2{font-size:30px}article .c h3{font-size:24px}article .c h4{font-size:20px}article blockquote{margin:20px 0;padding:6px 18px;border-left:4px solid var(--leaf);background:var(--soft);border-radius:0 10px 10px 0}
 .cta{margin-top:40px;padding:26px;border-radius:18px;background:var(--soft);border:1px solid var(--line)}.cta h3{margin:0 0 8px}
 .empty{padding:40px;border:1px dashed var(--line);border-radius:18px;text-align:center;color:var(--mute)}
 footer{background:#071c12;color:#b9d1c0;padding:30px 20px;text-align:center;font-size:14px}footer a{color:#cfe9b8}
@@ -318,7 +341,7 @@ async function blogPost(env, slug) {
   if (!p) return html(page({ title: "Article not found | Lifexpert Pharmaceuticals", desc: "", canon: "/blog", main: `<article><h1>Article not found</h1><p><a href="/blog">See all articles</a></p></article>` }), 404);
   const img = p.cover_id ? "/img/" + p.cover_id : "";
   return html(page({ title: `${p.title} | Lifexpert Pharmaceuticals`, desc: p.excerpt || p.title, canon: "/blog/" + p.slug, img,
-    main: `<article><p class="meta"><a href="/blog">Blog</a> · ${fmtDate(p.published_at)}</p><h1>${esc(p.title)}</h1>${img ? `<img class="cover" src="${img}" alt="">` : ""}<div class="c">${md(p.body)}</div>
+    main: `<article><p class="meta"><a href="/blog">Blog</a> · ${fmtDate(p.published_at)}</p><h1>${esc(p.title)}</h1>${img ? `<img class="cover" src="${img}" alt="">` : ""}<div class="c">${isHtml(p.body) ? await clean(p.body) : md(p.body)}</div>
 <div class="cta"><h3>Want to make this under your brand?</h3><p>We offer third party manufacturing and private labelling for Ayurvedic and nutraceutical products.</p><a class="btn" href="/#contact">Send an enquiry</a></div></article>` }));
 }
 async function sitemap(env) {

@@ -76,6 +76,7 @@ td small{color:var(--mute)}
 .kv{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;font-size:14px}.kv dt{color:var(--mute)}.kv dd{margin:0;overflow-wrap:anywhere}
 .acts{display:flex;gap:8px;flex-wrap:wrap}
 /* editor */
+.tox-tinymce{border-radius:12px!important}
 .ed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
 .ed textarea{min-height:420px;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace}
 .tb{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
@@ -114,6 +115,7 @@ const STATUSES=["new","contacted","quoted","won","lost"];
 
 /* image upload: resize in the browser, then store */
 async function upload(file,max=1400){
+  if(file.type==="image/gif"&&file.size<1500000)return api("images",{method:"POST",body:file,headers:{"content-type":"image/gif"}});
   const bmp=await createImageBitmap(file);const k=Math.min(1,max/Math.max(bmp.width,bmp.height));
   const c=document.createElement("canvas");c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);
   let b=await new Promise(r=>c.toBlob(r,"image/webp",.82));if(!b||b.type!=="image/webp")b=await new Promise(r=>c.toBlob(r,"image/jpeg",.85));
@@ -166,7 +168,7 @@ addEventListener("hashchange",()=>{if($("#main"))route()});
 function route(){
   const v=(location.hash.slice(1)||"dashboard").split("/")[0];const view=VIEWS[v]?v:"dashboard";
   document.querySelectorAll(".side a[data-v]").forEach(a=>{if(a.dataset.v===view)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
-  closeDrawer();({dashboard,leads,blog,products})[view]().catch(e=>{if(e.message!=="signed out")$("#main").innerHTML=`<p class="err">${esc(e.message)}</p>`});
+  closeDrawer();if(window.tinymce)tinymce.remove();({dashboard,leads,blog,products})[view]().catch(e=>{if(e.message!=="signed out")$("#main").innerHTML=`<p class="err">${esc(e.message)}</p>`});
   api("stats").then(s=>{const b=$("#nb");if(b){b.hidden=!s.newLeads;b.textContent=s.newLeads}}).catch(()=>{});
 }
 function openDrawer(html){const d=$("#drawer");d.innerHTML=html;d.classList.add("open");$("#scrim").classList.add("open");d.querySelector("[data-close]")?.addEventListener("click",closeDrawer)}
@@ -224,28 +226,51 @@ async function blog(){
   $("#main").innerHTML=`<div class="top"><h1>Blog</h1><a class="btn" href="/blog" target="_blank" rel="noopener">View blog ↗</a><a class="btn or" href="#blog/new">+ New post</a></div>
   <div class="panel">${posts.length?`<div class="tw"><table><thead><tr><th></th><th>Title</th><th>Status</th><th>Updated</th><th></th></tr></thead><tbody>${posts.map(p=>`<tr class="click" onclick="location.hash='blog/${p.id}'"><td>${p.cover_id?`<img class="thumb" src="/img/${p.cover_id}" alt="">`:`<span class="thumb"></span>`}</td><td><b>${esc(p.title)}</b><br><small>/blog/${esc(p.slug)}</small></td><td><span class="pill st-${p.status}">${p.status}</span></td><td><small>${fmt(p.updated_at)}</small></td><td>${p.status==="published"?`<a class="btn sm" href="/blog/${esc(p.slug)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Open ↗</a>`:""}</td></tr>`).join("")}</tbody></table></div>`:`<div class="empty">No posts yet. <a href="#blog/new">Write your first post</a>.</div>`}</div>`;
 }
+let tmceLoad=null;
+function loadTinyMCE(){return tmceLoad||(tmceLoad=new Promise((res,rej)=>{const sc=document.createElement("script");sc.src="/js/tinymce/tinymce.min.js";sc.onload=res;sc.onerror=rej;document.head.append(sc)}))}
 async function postEditor(id){
   const p=id?(await api("posts/"+id)).post:{title:"",slug:"",excerpt:"",body:"",cover_id:null,status:"draft"};
   if(!p){location.hash="blog";return}
   let cover=p.cover_id;
-  $("#main").innerHTML=`<div class="top"><h1>${id?"Edit post":"New post"}</h1><a class="btn" href="#blog">← All posts</a>${id?`<button class="btn dan" id="pdel">Delete</button>`:""}<button class="btn" id="pdraft">Save draft</button><button class="btn pri" id="ppub">${p.status==="published"?"Update":"Publish"}</button></div>
+  const isHtml=/^\s*</.test(p.body||"");
+  $("#main").innerHTML=`<div class="top"><h1>${id?"Edit post":"New post"}</h1><a class="btn" href="#blog">← All posts</a>${id?`<button class="btn dan" id="pdel">Delete</button>`:""}${p.status==="published"?`<a class="btn" href="/blog/${esc(p.slug)}" target="_blank" rel="noopener">View ↗</a>`:""}<button class="btn" id="pdraft">Save draft</button><button class="btn pri" id="ppub">${p.status==="published"?"Update":"Publish"}</button></div>
   <div style="display:grid;gap:14px">
-  <label>Title<input id="pt" value="${esc(p.title)}" placeholder="e.g. What is third party manufacturing?"></label>
+  <label>Title<input id="pt" value="${esc(p.title)}" placeholder="e.g. What is third party manufacturing?" style="font-size:20px;font-weight:600"></label>
   <div class="two"><label>Web address (optional)<input id="ps" value="${esc(p.slug)}" placeholder="made from the title"></label><label>Short summary (shown on the blog list and Google)<input id="pe" value="${esc(p.excerpt||"")}" maxlength="300"></label></div>
   <div class="cover"><img id="pci" ${cover?`src="/img/${cover}"`:""} alt=""><div class="acts"><button class="btn sm" id="pcu">${cover?"Change":"Add"} cover image</button><button class="btn sm" id="pcr" ${cover?"":"hidden"}>Remove</button></div></div>
-  <div class="ed"><div><div class="tb"><button class="btn sm" data-md="## ">Heading</button><button class="btn sm" data-md="**" data-w>Bold</button><button class="btn sm" data-md="*" data-w>Italic</button><button class="btn sm" data-md="- ">List</button><button class="btn sm" data-md="> ">Quote</button><button class="btn sm" id="plink">Link</button><button class="btn sm" id="pimg">Image</button></div>
-  <textarea id="pb" placeholder="Write your article here. Leave an empty line between paragraphs.">${esc(p.body||"")}</textarea><p class="hint">Formatting: ## Heading · **bold** · *italic* · - list item · [link text](https://...)</p></div>
-  <div><div class="tb"><b style="padding:6px 0">Preview</b></div><div class="prev" id="pp"></div></div></div></div>`;
-  const pb=$("#pb"),pv=()=>$("#pp").innerHTML=md(pb.value)||'<p class="hint">Your preview appears here.</p>';pb.oninput=pv;pv();
-  const ins=(a,b="")=>{const s=pb.selectionStart,e=pb.selectionEnd,t=pb.value.slice(s,e);pb.setRangeText(a+t+b,s,e,"end");pb.focus();pv()};
-  document.querySelectorAll("[data-md]").forEach(b=>b.onclick=()=>{const m=b.dataset.md;if(b.hasAttribute("data-w"))ins(m,m);else{const s=pb.value.lastIndexOf("\n",pb.selectionStart-1)+1;pb.setRangeText(m,s,s,"preserve");pv()}});
-  $("#plink").onclick=()=>{const u=prompt("Link address (https://...)");if(u)ins("[",`](${u})`)};
-  $("#pimg").onclick=async()=>{const f=await pickFile();if(!f)return;toast("Uploading image...");try{const r=await upload(f);ins(`\n![${f.name.replace(/\.[^.]+$/,"").replace(/[\[\]]/g,"")}](${r.url})\n`);toast("Image added")}catch(e){toast(e.message)}};
+  <textarea id="pb"></textarea>
+  <p class="hint">Tip: paste from Word or Google Docs and the formatting comes with it. Drag, drop or paste images straight into the article.</p></div>`;
+  $("#pb").value=isHtml?p.body:md(p.body||"");
   $("#pcu").onclick=async()=>{const f=await pickFile();if(!f)return;toast("Uploading cover...");try{const r=await upload(f,1600);cover=r.id;$("#pci").src=r.url;$("#pcr").hidden=false;$("#pcu").textContent="Change cover image";toast("Cover added")}catch(e){toast(e.message)}};
   $("#pcr").onclick=()=>{cover=null;$("#pci").removeAttribute("src");$("#pcr").hidden=true;$("#pcu").textContent="Add cover image"};
-  const save=async st=>{try{const d={title:$("#pt").value,slug:$("#ps").value,excerpt:$("#pe").value,body:pb.value,cover_id:cover,status:st};const r=id?await send("posts/"+id,"PUT",d):await send("posts","POST",d);toast(st==="published"?"Published":"Draft saved");location.hash="blog/"+r.id;if(id)postEditor(r.id)}catch(e){toast(e.message)}};
+  try{await loadTinyMCE()}catch{toast("The editor could not load. Check your connection and reload.");return}
+  tinymce.remove();
+  const [ed]=await tinymce.init({
+    selector:"#pb",license_key:"gpl",base_url:"/js/tinymce",suffix:".min",promotion:false,branding:false,
+    height:640,min_height:420,resize:true,menubar:"file edit view insert format table tools help",
+    plugins:"advlist autolink lists link image charmap preview anchor searchreplace visualblocks code fullscreen insertdatetime media table wordcount quickbars emoticons autosave",
+    toolbar:"undo redo | blocks fontfamily fontsize | bold italic underline strikethrough | forecolor backcolor | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | link image media table | blockquote hr emoticons | removeformat preview fullscreen code",
+    toolbar_mode:"wrap",toolbar_sticky:true,
+    quickbars_selection_toolbar:"bold italic underline | fontsize forecolor | quicklink h2 h3 blockquote",
+    quickbars_insert_toolbar:"quickimage quicktable hr",
+    block_formats:"Paragraph=p; Heading 1=h2; Heading 2=h3; Heading 3=h4; Quote=blockquote",
+    font_size_formats:"12px 14px 16px 18px 20px 24px 28px 32px 40px 48px",
+    font_family_formats:"Inter=Inter,sans-serif; Plus Jakarta Sans=Plus Jakarta Sans,sans-serif; Arial=arial,helvetica,sans-serif; Georgia=georgia,serif; Times New Roman=times new roman,times,serif; Verdana=verdana,geneva,sans-serif",
+    color_map:["0B2A1C","Forest green","3F9A2D","Leaf green","F5821F","Saffron orange","13201A","Ink","5B6B62","Grey","C0392B","Red","1D5EA8","Blue","FFFFFF","White"],
+    image_caption:true,image_advtab:true,image_title:true,automatic_uploads:true,paste_data_images:true,file_picker_types:"image",
+    images_upload_handler:async blob=>{const r=await upload(blob.blob(),1600);return r.url},
+    file_picker_callback:async cb=>{const f=await pickFile();if(!f)return;toast("Uploading image...");try{const r=await upload(f,1600);cb(r.url,{alt:f.name.replace(/\.[^.]+$/,"")});toast("Image added")}catch(e){toast(e.message)}},
+    link_default_target:"_blank",link_assume_external_targets:"https",
+    table_default_styles:{"border-collapse":"collapse",width:"100%"},
+    relative_urls:false,remove_script_host:true,convert_urls:true,
+    autosave_prefix:"lx-post-"+(id||"new")+"-",autosave_restore_when_empty:true,
+    content_style:"@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap');body{font:17px/1.7 Inter,sans-serif;color:#13201a;max-width:760px;margin:24px auto;padding:0 16px}h2,h3,h4{font-family:'Plus Jakarta Sans',Inter,sans-serif;line-height:1.25}img{max-width:100%;height:auto;border-radius:10px}figure.image{display:inline-block;margin:12px 0}figure.image figcaption{font-size:14px;color:#5b6b62;text-align:center}blockquote{margin:20px 0;padding:6px 18px;border-left:4px solid #3f9a2d;background:#f4f8f5}table td,table th{border:1px solid #dde6e0;padding:8px}a{color:#3f9a2d}"
+  });
+  let dirty=false;ed.on("input change undo redo",()=>dirty=true);
+  const leave=e=>{if(dirty){e.preventDefault();e.returnValue=""}};addEventListener("beforeunload",leave);
+  const save=async st=>{try{await ed.uploadImages();const d={title:$("#pt").value,slug:$("#ps").value,excerpt:$("#pe").value,body:ed.getContent(),cover_id:cover,status:st};const r=id?await send("posts/"+id,"PUT",d):await send("posts","POST",d);dirty=false;ed.plugins.autosave?.removeDraft(false);toast(st==="published"?"Published":"Draft saved");if(!id)location.hash="blog/"+r.id;else postEditor(r.id)}catch(e){toast(e.message)}};
   $("#pdraft").onclick=()=>save("draft");$("#ppub").onclick=()=>save("published");
-  $("#pdel")?.addEventListener("click",async()=>{if(!confirm("Delete this post? This cannot be undone."))return;await api("posts/"+id,{method:"DELETE"});toast("Post deleted");location.hash="blog"});
+  $("#pdel")?.addEventListener("click",async()=>{if(!confirm("Delete this post? This cannot be undone."))return;await api("posts/"+id,{method:"DELETE"});dirty=false;toast("Post deleted");location.hash="blog"});
 }
 
 /* ---------- products ---------- */
