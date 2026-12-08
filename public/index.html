@@ -180,8 +180,9 @@ footer a:hover{color:#fff;text-decoration:underline}
 .legal{border-top:1px solid rgba(255,255,255,.12);margin-top:34px;padding-top:18px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:13px;color:#9fb8a9}
 details summary{cursor:pointer}
 .reels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;margin-top:30px}
-.ig{display:flex;justify-content:center}
-.ig .instagram-media{margin:0!important;width:100%!important;max-width:420px!important;min-width:0!important;border:0!important;border-radius:16px!important;background:none!important;padding:0!important}
+.ig{position:relative;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 18px 40px -24px rgba(0,0,0,.45);aspect-ratio:9/15.5}
+.ig iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:2;background:#fff}
+.ig .igfb{position:absolute;inset:0;z-index:1;aspect-ratio:auto;border-radius:0}
 .igfb{display:grid;place-items:center;gap:10px;text-align:center;aspect-ratio:4/5;padding:24px;border-radius:16px;text-decoration:none;color:#fff;background:linear-gradient(140deg,#f5821f,#c2416b 55%,#6a3fb5)}
 .igfb b{font:700 20px "Plus Jakarta Sans",sans-serif}
 .igfb span{font-size:14px;opacity:.9}
@@ -544,18 +545,10 @@ dialog::backdrop{background:rgba(6,20,13,.6)}
       <a class="btn or" href="https://www.instagram.com/lifexpert_pharma/" target="_blank" rel="noopener">Follow @lifexpert_pharma</a>
     </div>
     <div class="reels">
-      <div class="ig"><blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/reel/Danu_sMPXJv/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14">
-        <a class="igfb" href="https://www.instagram.com/reel/Danu_sMPXJv/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><b>Watch our reel on Instagram</b><span>A post shared by Lifexpert Pharmaceutical Pvt Ltd (@lifexpert_pharma)</span></a>
-      </blockquote></div>
-      <div class="ig"><blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/reel/DXQ5EDQj4DV/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14">
-        <a class="igfb" href="https://www.instagram.com/reel/DXQ5EDQj4DV/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><b>Watch our reel on Instagram</b><span>A post shared by Lifexpert Pharmaceutical Pvt Ltd (@lifexpert_pharma)</span></a>
-      </blockquote></div>
-      <div class="ig"><blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/reel/DWgBCJ6D2Ug/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14">
-        <a class="igfb" href="https://www.instagram.com/reel/DWgBCJ6D2Ug/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><b>Watch our reel on Instagram</b><span>A post shared by Lifexpert Pharmaceutical Pvt Ltd (@lifexpert_pharma)</span></a>
-      </blockquote></div>
-      <div class="ig"><blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/reel/DWbFqRuj_ql/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14">
-        <a class="igfb" href="https://www.instagram.com/reel/DWbFqRuj_ql/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><b>Watch our reel on Instagram</b><span>A post shared by Lifexpert Pharmaceutical Pvt Ltd (@lifexpert_pharma)</span></a>
-      </blockquote></div>
+      <div class="ig"><iframe src="https://www.instagram.com/reel/Danu_sMPXJv/embed/" title="Lifexpert Pharmaceuticals reel on Instagram" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; clipboard-write" allowfullscreen scrolling="no"></iframe><a class="igfb" href="https://www.instagram.com/reel/Danu_sMPXJv/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><b>Watch our reel on Instagram</b><span>@lifexpert_pharma</span></a></div>
+      <div class="ig"><iframe src="https://www.instagram.com/reel/DXQ5EDQj4DV/embed/" title="Lifexpert Pharmaceuticals reel on Instagram" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; clipboard-write" allowfullscreen scrolling="no"></iframe><a class="igfb" href="https://www.instagram.com/reel/DXQ5EDQj4DV/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><b>Watch our reel on Instagram</b><span>@lifexpert_pharma</span></a></div>
+      <div class="ig"><iframe src="https://www.instagram.com/reel/DWgBCJ6D2Ug/embed/" title="Lifexpert Pharmaceuticals reel on Instagram" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; clipboard-write" allowfullscreen scrolling="no"></iframe><a class="igfb" href="https://www.instagram.com/reel/DWgBCJ6D2Ug/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><b>Watch our reel on Instagram</b><span>@lifexpert_pharma</span></a></div>
+      <div class="ig"><iframe src="https://www.instagram.com/reel/DWbFqRuj_ql/embed/" title="Lifexpert Pharmaceuticals reel on Instagram" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; clipboard-write" allowfullscreen scrolling="no"></iframe><a class="igfb" href="https://www.instagram.com/reel/DWbFqRuj_ql/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><b>Watch our reel on Instagram</b><span>@lifexpert_pharma</span></a></div>
     </div>
   </div>
 </section>
@@ -644,7 +637,6 @@ dialog::backdrop{background:rgba(6,20,13,.6)}
   </div>
 </dialog>
 
-<script async src="https://www.instagram.com/embed.js"></script>
 <script src="js/gsap.min.js"></script>
 <script src="js/ScrollTrigger.min.js"></script>
 <script>
