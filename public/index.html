@@ -563,7 +563,7 @@ dialog::backdrop{background:rgba(6,20,13,.6)}
       <img src="images/logo-light.png" alt="Lifexpert Pharmaceuticals Pvt. Ltd." width="600" height="140" style="width:220px;height:auto">
       <p style="margin-top:10px">A WHO-GMP compliance and ISO 9001:2015 certified company, dedicated to quality as our first priority.</p>
     </div>
-    <div><h3>Company</h3><ul><li><a href="#about">About us</a></li><li><a href="#manufacturing">Manufacturing</a></li><li><a href="/blog">Blog</a></li><li><a href="#quality">Quality</a></li><li><a href="#contact">Contact us</a></li></ul></div>
+    <div><h3>Company</h3><ul><li><a href="#about">About us</a></li><li><a href="#manufacturing">Manufacturing</a></li><li><a href="/products/">All products</a></li><li><a href="/blog">Blog</a></li><li><a href="#quality">Quality</a></li><li><a href="#contact">Contact us</a></li></ul></div>
     <div><h3>Products</h3><ul id="fcats"></ul></div>
     <div><h3>Contact</h3><ul><li><a href="https://www.instagram.com/lifexpert_pharma/" target="_blank" rel="noopener">Instagram</a></li><li><a href="tel:+917015446368">+91 70154 46368</a></li><li><a href="mailto:Lifexpertpharmaceuticals@gmail.com" style="overflow-wrap:anywhere">Lifexpertpharmaceuticals@gmail.com</a></li><li>Kalka, Distt. Panchkula, Haryana</li></ul></div>
   </div>
@@ -585,6 +585,7 @@ dialog::backdrop{background:rgba(6,20,13,.6)}
       <p id="d-desc"></p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">
         <a class="btn or" id="d-ask" href="#contact">Enquire about this product</a>
+        <a class="btn ghost-d" id="d-more" href="/products/">Full details →</a>
       </div>
     </div>
     <button class="x" id="d-x" aria-label="Close">×</button>
@@ -766,6 +767,7 @@ function openP(ix){
   document.getElementById("d-full").textContent=p[2];
   const cc=COMP[p[0]]||["",""];
   document.getElementById("d-desc").textContent=p[5]+(cc[0]?" Key ingredients: "+cc[0]+".":"")+(cc[1]?" Pack: "+cc[1]+".":"");
+  document.getElementById("d-more").href="/product/"+encodeURIComponent(p[0])+"/";
   document.getElementById("d-ask").onclick=()=>{dlg.close();document.getElementById("f-msg").value="I would like to know more about "+p[1]+".";};
   if(dlg.showModal)dlg.showModal();
 }
@@ -790,6 +792,7 @@ document.getElementById("enq").addEventListener("submit",async e=>{
   ok.classList.add("show");btn.disabled=false;btn.textContent="Send enquiry";
 });
 render();
+{const pq=new URLSearchParams(location.search).get("product");if(pq){const m=document.getElementById("f-msg");if(m&&!m.value)m.value="I would like to know more about "+pq.slice(0,120)+".";}}
 // products and blog posts added in the admin dashboard
 fetch("/api/catalog").then(r=>r.ok?r.json():null).then(d=>{
   if(!d)return;

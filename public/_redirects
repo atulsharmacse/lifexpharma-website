@@ -1,9 +1,7 @@
 # Old WordPress / WooCommerce links -> sections of the new site
-/product/*            /#products     301
-/products/*           /#products     301
-/product-category/*   /#categories   301
-/shop                 /#products     301
-/shop/*               /#products     301
+/product-category/*   /products/     301
+/shop                 /products/     301
+/shop/*               /products/     301
 /cart                 /#contact      301
 /checkout             /#contact      301
 /my-account           /              301

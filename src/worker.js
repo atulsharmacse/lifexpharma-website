@@ -5,6 +5,9 @@
 //   /img/:id images uploaded from the admin dashboard
 // Data lives in the D1 database bound as env.DB. Admin sign-in uses the ADMIN_PASSWORD secret.
 
+import { PRODUCTS, HEALTH, FCAT } from "./catalog.js";
+import { SEO, INGR } from "./seo.js";
+
 const LEAD_EMAIL = "Lifexpertpharmaceuticals@gmail.com";
 const SITE = "https://www.lifexpharma.com";
 const SESSION_DAYS = 7;
@@ -18,6 +21,13 @@ export default {
       if (p === "/blog" || p === "/blog/") return await blogList(env, url);
       if (p.startsWith("/blog/")) return await blogPost(env, decodeURIComponent(p.slice(6).replace(/\/$/, "")));
       if (p.startsWith("/img/")) return await image(env, p.slice(5));
+      if (p === "/products" || p === "/products/") return await productIndex(env);
+      if (p.startsWith("/product/")) {
+        const slug = decodeURIComponent(p.slice(9).replace(/\/+$/, ""));
+        if (!slug) return Response.redirect(url.origin + "/products/", 301);
+        if (!p.endsWith("/")) return Response.redirect(url.origin + "/product/" + encodeURIComponent(slug) + "/" + url.search, 301);
+        return await productPage(env, slug);
+      }
       if (p === "/sitemap.xml") return await sitemap(env);
     } catch (e) {
       console.error(e);
@@ -362,11 +372,11 @@ function md(src) {
 }
 const fmtDate = (d) => d ? new Date(d.replace(" ", "T") + "Z").toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" }) : "";
 
-function page({ title, desc, canon, img, main }) {
+function page({ title, desc, canon, img, main, head = "" }) {
   return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${SITE}${canon}">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">${img ? `<meta property="og:image" content="${SITE}${img}">` : ""}
-<link rel="icon" href="/images/icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+${head}<link rel="icon" href="/images/icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#13201a;--mute:#4d5e55;--deep:#0b2a1c;--leaf:#3f9a2d;--or:#f5821f;--line:#dde6e0;--soft:#f2f7f3}
@@ -376,7 +386,7 @@ a{color:var(--leaf)}img{max-width:100%;height:auto}
 header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .hw{max-width:1200px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:20px}
 .hw img{height:44px;width:auto}.hw nav{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}.hw nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
-.btn{display:inline-block;background:var(--or);color:#1b0f02!important;font-weight:700;text-decoration:none;padding:10px 18px;border-radius:999px}
+.btn{display:inline-block;white-space:nowrap;background:var(--or);color:#1b0f02!important;font-weight:700;text-decoration:none;padding:10px 18px;border-radius:999px}
 .hero{background:linear-gradient(160deg,#0b2a1c,#165237);color:#fff;padding:64px 20px 56px}.hero .in{max-width:900px;margin:0 auto}
 .hero h1{font-size:clamp(32px,5vw,52px);margin:0 0 10px}.hero p{color:#cfe9b8;margin:0}
 .wrap{max-width:1100px;margin:0 auto;padding:40px 20px 64px}
@@ -391,10 +401,26 @@ article .c img{border-radius:12px;max-width:100%;height:auto}article .c figure{m
 .cta{margin-top:40px;padding:26px;border-radius:18px;background:var(--soft);border:1px solid var(--line)}.cta h3{margin:0 0 8px}
 .empty{padding:40px;border:1px dashed var(--line);border-radius:18px;text-align:center;color:var(--mute)}
 footer{background:#071c12;color:#b9d1c0;padding:30px 20px;text-align:center;font-size:14px}footer a{color:#cfe9b8}
-@media(max-width:700px){.hw nav{display:none}}
+@media(max-width:700px){.hw nav{display:none}.hw{justify-content:space-between}.hw img{height:38px}.hw .btn{padding:8px 14px;font-size:14px}}
+.crumb{font-size:14px;color:var(--mute);margin:0 0 14px}.crumb a{color:var(--mute)}
+.pd{max-width:1150px;margin:0 auto;padding:28px 20px 10px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.pd .ph{position:sticky;top:90px;border-radius:24px;background:linear-gradient(145deg,#eef6ef,#fff6ec);aspect-ratio:1;display:grid;place-items:center;overflow:hidden;border:1px solid var(--line)}
+.pd .ph img{width:88%;height:88%;object-fit:contain}
+.pd h1{font-size:clamp(30px,4.4vw,46px);margin:6px 0 6px}.pd .full{color:var(--mute);margin:0 0 14px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}.tags a,.tags span{font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px;background:var(--soft);color:var(--deep);text-decoration:none;border:1px solid var(--line)}
+.pts{padding:0;list-style:none;display:grid;gap:8px;margin:18px 0 22px}.pts li{padding-left:28px;position:relative}.pts li:before{content:"";position:absolute;left:4px;top:.55em;width:12px;height:7px;border-left:2.5px solid var(--leaf);border-bottom:2.5px solid var(--leaf);transform:rotate(-45deg)}
+.acts{display:flex;gap:10px;flex-wrap:wrap}.btn.wa{background:#1fa855;color:#fff!important}.btn.gh{background:#fff;border:1.5px solid var(--line)}
+.sec{max-width:1150px;margin:0 auto;padding:10px 20px}.sec h2{font-size:26px;margin:34px 0 12px}
+.ing{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}.ing div{border:1px solid var(--line);border-radius:14px;padding:14px 16px}.ing b{display:block;font-family:"Plus Jakarta Sans",sans-serif}.ing span{font-size:15px;color:var(--mute)}
+.spec{border-collapse:collapse;width:100%;max-width:720px}.spec th,.spec td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}.spec th{width:200px;color:var(--mute);font-weight:500}
+.faq details{border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px}.faq summary{font-weight:600;cursor:pointer}.faq p{margin:10px 0 0;color:var(--mute)}
+.rel{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}.rel a{border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column}.rel .im{aspect-ratio:1;background:#f6faf7;display:grid;place-items:center}.rel img{width:80%;height:80%;object-fit:contain}.rel b{padding:12px 14px;font-size:15px}
+.note{font-size:14px;color:var(--mute);background:var(--soft);border-radius:12px;padding:12px 16px;margin:30px 0 50px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}.cards a{border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:transform .2s}.cards a:hover{transform:translateY(-3px)}.cards .im{aspect-ratio:1;background:#f6faf7;display:grid;place-items:center}.cards img{width:82%;height:82%;object-fit:contain}.cards .b{padding:12px 14px 16px}.cards small{color:var(--or);font-weight:600;font-size:12px}.cards h3{font-size:16px;margin:4px 0}
+@media(max-width:800px){.pd{grid-template-columns:1fr}.pd .ph{position:static}}
 </style></head><body>
 <header><div class="hw"><a href="/"><img src="/images/logo.png" alt="Lifexpert Pharmaceuticals" width="600" height="160"></a>
-<nav><a href="/#about">About</a><a href="/#manufacturing">Manufacturing</a><a href="/#products">Products</a><a href="/blog">Blog</a><a href="/#contact">Contact</a></nav>
+<nav><a href="/#about">About</a><a href="/#manufacturing">Manufacturing</a><a href="/products/">Products</a><a href="/blog">Blog</a><a href="/#contact">Contact</a></nav>
 <a class="btn" href="/#contact">Send enquiry</a></div></header>
 ${main}
 <footer>© ${new Date().getFullYear()} Lifexpert Pharmaceuticals Pvt. Ltd. · <a href="/">Home</a> · <a href="/#contact">Contact</a></footer>
@@ -417,9 +443,115 @@ async function blogPost(env, slug) {
     main: `<article><p class="meta"><a href="/blog">Blog</a> · ${fmtDate(p.published_at)}</p><h1>${esc(p.title)}</h1>${img ? `<img class="cover" src="${img}" alt="">` : ""}<div class="c">${isHtml(p.body) ? await clean(p.body) : md(p.body)}</div>
 <div class="cta"><h3>Want to make this under your brand?</h3><p>We offer third party manufacturing and private labelling for Ayurvedic and nutraceutical products.</p><a class="btn" href="/#contact">Send an enquiry</a></div></article>` }));
 }
+/* ---------- product pages ---------- */
+const FORM_NAME = { syrup: "Syrup", juice: "Juice", capsule: "Capsules", oil: "Oil", rollon: "Roll-on", drops: "Drops", tub: "Powder", powder: "Powder", sachet: "Sachet", tube: "Tube", soap: "Soap", pump: "Liquid (pump bottle)" };
+const USE = {
+  syrup: "Shake well before use. Take the dose given on the label, or as advised by your physician or Ayurvedic practitioner.",
+  juice: "Shake well. Take the dose given on the label, usually diluted in water, or as advised by your physician.",
+  capsule: "Take with water as directed on the label or by your physician. Do not exceed the recommended dose.",
+  oil: "For external use only. Apply a small amount to the area and massage gently, as directed on the label.",
+  rollon: "For external use only. Roll on to the affected area and massage gently. Avoid broken skin, eyes and mouth.",
+  drops: "Use the dropper to measure the dose given on the label, or as advised by your physician.",
+  tub: "Mix the recommended scoop with milk or water as directed on the label.",
+  powder: "Mix the recommended quantity in water as directed on the label.",
+  sachet: "Mix one sachet in water or as directed on the label.",
+  tube: "Use as directed on the pack.",
+  soap: "Lather on wet skin, leave for the time given on the pack, then rinse. Use as directed by your doctor.",
+  pump: "Pump a small amount on to wet hands, lather well and rinse.",
+};
+const ORG = { "@type": "Organization", name: "Lifexpert Pharmaceuticals Pvt. Ltd.", url: SITE + "/", logo: SITE + "/images/logo.png" };
+async function allProducts(env) {
+  let extra = [], hidden = new Set();
+  try {
+    const { results } = await env.DB.prepare("SELECT slug,short_name,full_name,health,form,category,description,ingredients,pack_size,image_id FROM products WHERE status='published'").all();
+    extra = results.map((x) => ({ slug: x.slug, short: x.short_name, full: x.full_name, health: x.health, form: x.form, desc: x.description || "", ing: x.ingredients || "", pack: x.pack_size || "", cat: x.category, img: x.image_id ? "/img/" + x.image_id : "" }));
+    hidden = new Set((await env.DB.prepare("SELECT slug FROM hidden_products").all()).results.map((r) => r.slug));
+  } catch (e) { console.error(e); }
+  return [...PRODUCTS.filter((x) => !hidden.has(x.slug)), ...extra.filter((x) => !PRODUCTS.some((y) => y.slug === x.slug))];
+}
+const ldjson = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
+function ingList(ing) {
+  return String(ing || "").split(/,\s*(?![^()]*\))/).map((x) => x.trim()).filter(Boolean).map((name) => {
+    const key = Object.keys(INGR).find((k) => name.toLowerCase().startsWith(k.toLowerCase()) || name.toLowerCase().includes(k.toLowerCase()));
+    return { name, note: key ? INGR[key] : "" };
+  });
+}
+async function productPage(env, slug) {
+  const all = await allProducts(env);
+  const x = all.find((p) => p.slug === slug);
+  if (!x) return html(page({ title: "Product not found | Lifexpert Pharmaceuticals", desc: "", canon: "/products/", main: `<div class="wrap"><h1>Product not found</h1><p>This product is no longer listed. <a href="/products/">See all products</a> or <a href="/#contact">ask us</a>.</p></div>` }), 404);
+  const seo = SEO[slug] || {};
+  const cat = FCAT[x.cat] || ["", ""], health = HEALTH[x.health] || "";
+  const url = "/product/" + slug + "/";
+  const title = seo.t ? seo.t + " | Lifexpert" : `${x.short} | ${cat[1] || "Lifexpert"} ${FORM_NAME[x.form] || ""}`.trim();
+  const desc = seo.d || clip(x.desc, 158);
+  const intro = seo.intro || x.desc;
+  const pts = seo.pts || [];
+  const ings = ingList(x.ing);
+  const form = FORM_NAME[x.form] || "Product";
+  const wa = "https://wa.me/917015446368?text=" + encodeURIComponent(`Hello Lifexpert, I'd like to know more about ${x.short} (${SITE}${url}).`);
+  const faqs = [
+    ings.length && [`What are the key ingredients of ${x.short}?`, `${x.short} contains ${x.ing}.`],
+    [`How do I use ${x.short}?`, USE[x.form] || "Use as directed on the label."],
+    [`Can I get ${x.short} made under my own brand?`, `Yes. Lifexpert offers third party manufacturing and private labelling. We can make this ${form.toLowerCase()} or a similar formulation under your brand name, with your packaging and label, at our ISO 9001:2015 and WHO-GMP compliance certified plant in Kalka, Haryana.`],
+    [`How can I buy or order ${x.short} in bulk?`, `Send us an enquiry through the website or WhatsApp us on +91 70154 46368. Our team will share availability, pack options and minimum order details for distributors, pharmacies and brand owners.`],
+  ].filter(Boolean);
+  const related = all.filter((p) => p.slug !== slug && (p.health === x.health || p.cat === x.cat)).slice(0, 4);
+  const img = x.img || "/images/icon.png";
+  const head = ldjson({
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "Product", name: x.full || x.short, description: desc, image: SITE + img, sku: slug, category: [cat[1], cat[0]].filter(Boolean).join(" > "), brand: { "@type": "Brand", name: "Lifexpert" }, manufacturer: ORG, url: SITE + url },
+      { "@type": "BreadcrumbList", itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: SITE + "/" },
+        { "@type": "ListItem", position: 2, name: "Products", item: SITE + "/products/" },
+        { "@type": "ListItem", position: 3, name: x.short, item: SITE + url } ] },
+      { "@type": "FAQPage", mainEntity: faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
+    ],
+  });
+  const main = `<div class="pd"><div class="ph"><img src="${esc(img)}" alt="${esc(x.full || x.short)}" width="640" height="640"></div><div>
+<p class="crumb"><a href="/">Home</a> › <a href="/products/">Products</a> › ${esc(x.short)}</p>
+<div class="tags">${cat[1] ? `<span>${esc(cat[1])}</span>` : ""}${cat[0] ? `<span>${esc(cat[0])}</span>` : ""}${health ? `<span>${esc(health)}</span>` : ""}</div>
+<h1>${esc(x.short)}</h1><p class="full">${esc(x.full)}</p>
+<p>${esc(intro)}</p>
+${pts.length ? `<ul class="pts">${pts.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
+<div class="acts"><a class="btn" href="/?product=${encodeURIComponent(x.short)}#contact">Send an enquiry</a><a class="btn wa" href="${wa}" target="_blank" rel="noopener">WhatsApp us</a><a class="btn gh" href="/products/">All products</a></div>
+</div></div>
+<div class="sec">
+${ings.length ? `<h2>Key ingredients</h2><div class="ing">${ings.map((i) => `<div><b>${esc(i.name)}</b>${i.note ? `<span>${esc(i.note)}</span>` : ""}</div>`).join("")}</div>` : ""}
+<h2>Product details</h2><table class="spec"><tbody>
+<tr><th>Product</th><td>${esc(x.full)}</td></tr>
+<tr><th>Form</th><td>${esc(form)}</td></tr>
+${x.pack ? `<tr><th>Pack size</th><td>${esc(x.pack)}</td></tr>` : ""}
+${x.ing ? `<tr><th>Key ingredients</th><td>${esc(x.ing)}</td></tr>` : ""}
+${cat[0] ? `<tr><th>Category</th><td>${esc(cat[1] + ": " + cat[0])}</td></tr>` : ""}
+${health ? `<tr><th>Health area</th><td>${esc(health)}</td></tr>` : ""}
+<tr><th>Manufacturer</th><td>Lifexpert Pharmaceuticals Pvt. Ltd., Kalka, Haryana</td></tr>
+</tbody></table>
+<h2>How to use</h2><p>${esc(USE[x.form] || "Use as directed on the label.")}</p>
+<h2>Make ${esc(x.short)} under your own brand</h2>
+<p>Lifexpert is a third party manufacturer of ${esc((cat[1] || "Ayurvedic and nutraceutical").replace("Nutraceuticals", "nutraceutical").replace("Derma & personal care", "derma and personal care"))} products. If you want to launch ${/^[aeiou]/i.test(form) ? "an" : "a"} ${esc(form.toLowerCase())} product like ${esc(x.short)} under your own label, we handle formulation, manufacturing, filling and packaging at our ISO 9001:2015 and WHO-GMP compliance certified plant in Kalka, Haryana. <a href="/#manufacturing">See how third party manufacturing works</a>.</p>
+<h2>Frequently asked questions</h2><div class="faq">${faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div>
+${related.length ? `<h2>Related products</h2><div class="rel">${related.map((r) => `<a href="/product/${esc(r.slug)}/"><div class="im"><img src="${esc(r.img || "/images/icon.png")}" alt="${esc(r.short)}" loading="lazy"></div><b>${esc(r.short)}</b></a>`).join("")}</div>` : ""}
+<p class="note">This information is for general awareness and is not medical advice. Ayurvedic and nutraceutical products are not intended to diagnose, treat, cure or prevent any disease. Read the label and consult a qualified doctor before use, especially if you are pregnant, nursing, taking medicines or have a medical condition. Keep out of reach of children.</p>
+</div>`;
+  return html(page({ title, desc, canon: url, img, main, head }));
+}
+async function productIndex(env) {
+  const all = await allProducts(env);
+  const groups = {};
+  for (const x of all) { const g = (FCAT[x.cat] || ["", "Other"])[1]; (groups[g] = groups[g] || []).push(x); }
+  const order = ["Ayurvedic", "Nutraceuticals", "Pharma", "Derma & personal care", "Other"];
+  const body = order.filter((g) => groups[g]).map((g) => `<h2 style="margin:34px 0 14px">${esc(g)}</h2><div class="cards">${groups[g].map((x) => `<a href="/product/${esc(x.slug)}/"><div class="im"><img src="${esc(x.img || "/images/icon.png")}" alt="${esc(x.short)}" loading="lazy"></div><div class="b"><small>${esc((FCAT[x.cat] || [""])[0])}</small><h3>${esc(x.short)}</h3></div></a>`).join("")}</div>`).join("");
+  const head = ldjson({ "@context": "https://schema.org", "@type": "ItemList", itemListElement: all.map((x, i) => ({ "@type": "ListItem", position: i + 1, url: SITE + "/product/" + x.slug + "/", name: x.short })) });
+  return html(page({ title: "Ayurvedic & Nutraceutical Products | Lifexpert Pharmaceuticals", desc: `Browse ${all.length} Ayurvedic, nutraceutical and personal care products by Lifexpert Pharmaceuticals: syrups, capsules, oils, protein powders, skin care and more.`, canon: "/products/", head,
+    main: `<section class="hero"><div class="in"><h1>Our products</h1><p>${all.length} Ayurvedic, nutraceutical and personal care products, made in our ISO 9001:2015 and WHO-GMP compliance certified plant. All are also available for third party manufacturing under your brand.</p></div></section><div class="wrap">${body}</div>` }));
+}
+
 async function sitemap(env) {
   const { results } = await env.DB.prepare("SELECT slug,updated_at FROM posts WHERE status='published'").all();
   const u = (l, d) => `<url><loc>${SITE}${l}</loc>${d ? `<lastmod>${d.slice(0, 10)}</lastmod>` : ""}</url>`;
-  const xml = `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${u("/")}${u("/blog")}${results.map((p) => u("/blog/" + p.slug, p.updated_at)).join("")}</urlset>`;
+  const prods = await allProducts(env);
+  const xml = `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${u("/")}${u("/products/")}${prods.map((x) => u("/product/" + x.slug + "/")).join("")}${u("/blog")}${results.map((p) => u("/blog/" + p.slug, p.updated_at)).join("")}</urlset>`;
   return new Response(xml, { headers: { "content-type": "application/xml" } });
 }
